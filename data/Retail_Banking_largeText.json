@@ -1,0 +1,485 @@
+{
+  "process_id": "RB-AST-TRF-001",
+  "process_name": "Retail Banking Asset Transfer",
+  "industry_domain": "Retail Banking",
+  "region": ["Global", "UK", "Singapore", "Switzerland"],
+  "regulatory_reference": [
+    "PSD2",
+    "FCA Strong Customer Authentication (SCA)",
+    "FCA Breach Reporting",
+    "OFSI",
+    "MAS TRM Guidelines",
+    "MAS AML Notices 626",
+    "FINMA Circular 2016/7",
+    "FINMA Transparency Rules",
+    "FINMA AMLA",
+    "SWIFT",
+    "RTGS",
+    "NEFT",
+    "RBI",
+    "CRS (Common Reporting Standard)",
+    "AML/CFT"
+  ],
+  "source": {
+    "document_name": "Retail Banking Asset Transfer - Fully Expanded SOP with 8 Detailed Steps + Regulatory Overlays",
+    "document_type": "SOP",
+    "language": "English",
+    "version": "1.0"
+  },
+  "entities": [
+    {
+      "id": "start_01",
+      "type": "start_event",
+      "name": "Asset Transfer Request Initiated",
+      "lane": "Client",
+      "role_type": "Human",
+      "original_text": "Client Initiates Asset Transfer Request"
+    },
+    {
+      "id": "task_01_01",
+      "type": "user_task",
+      "name": "Client Accesses Channel",
+      "lane": "Client",
+      "role_type": "Human",
+      "original_text": "Client accesses channel (Digital Banking, Branch, Call Center)."
+    },
+    {
+      "id": "task_01_02",
+      "type": "user_task",
+      "name": "Selects Transfer Function",
+      "lane": "Client",
+      "role_type": "Human",
+      "original_text": "Selects 'Transfer Assets/Cash' function based on asset type and destination."
+    },
+    {
+      "id": "task_01_03",
+      "type": "user_task",
+      "name": "Inputs Transfer Details",
+      "lane": "Client",
+      "role_type": "Human",
+      "original_text": "Inputs transfer details such as beneficiary, account number, IBAN/SWIFT, and amount."
+    },
+    {
+      "id": "task_01_04",
+      "type": "service_task",
+      "name": "System Performs Basic Field Check",
+      "lane": "Digital Banking System",
+      "role_type": "System",
+      "risk_rating": "Low",
+      "original_text": "System performs basic mandatory field check and displays real-time guidance messages."
+    },
+    {
+      "id": "gateway_channel_01",
+      "type": "exclusive_gateway",
+      "name": "Is process Branch-Assisted?",
+      "lane": "System / Client",
+      "role_type": "System",
+      "original_text": "Variations / Scenarios: Self-transfer, third-party domestic transfer, international SWIFT transfer, scheduled transfer."
+    },
+    {
+      "id": "task_02_01",
+      "type": "service_task",
+      "name": "System Triggers Multi-Factor Authentication (MFA)",
+      "lane": "Authentication Engine",
+      "role_type": "System",
+      "risk_rating": "Medium",
+      "requires_compliance_log": true,
+      "regulatory_tag": "PSD2, FCA SCA",
+      "original_text": "System triggers multi-factor authentication (MFA) including OTP, biometric, or secure PIN."
+    },
+    {
+      "id": "task_02_02",
+      "type": "service_task",
+      "name": "Fraud Engine Analyzes Transfer Metadata",
+      "lane": "Fraud Monitoring Officer/System",
+      "role_type": "System",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "regulatory_tag": "MAS TRM Guidelines",
+      "original_text": "Fraud engine analyzes transfer metadata against historical activity and risk profile."
+    },
+    {
+      "id": "gateway_fraud_01",
+      "type": "exclusive_gateway",
+      "name": "High Risk Fraud Pattern Detected?",
+      "lane": "Fraud Monitoring Officer/System",
+      "role_type": "System",
+      "original_text": "For high-risk patterns, transaction is tagged for manual review before execution."
+    },
+    {
+      "id": "task_02_03",
+      "type": "user_task",
+      "name": "Manual Review for High-Risk Fraud Pattern",
+      "lane": "Fraud Monitoring Officer",
+      "role_type": "Human",
+      "risk_rating": "Critical",
+      "requires_compliance_log": true,
+      "region_variance": "UK",
+      "original_text": "For high-risk patterns, transaction is tagged for manual review before execution."
+    },
+    {
+      "id": "task_02_04",
+      "type": "user_task",
+      "name": "Dual Authentication (RM & Client Signature)",
+      "lane": "Branch Officer",
+      "role_type": "Human",
+      "risk_rating": "Medium",
+      "requires_compliance_log": true,
+      "original_text": "In case of branch-assisted process, dual authentication by RM and client signature is captured."
+    },
+    {
+      "id": "task_03_04",
+      "type": "user_task",
+      "name": "RM Verifies Signature (In-branch)",
+      "lane": "Branch Officer",
+      "role_type": "Human",
+      "risk_rating": "Medium",
+      "requires_compliance_log": true,
+      "original_text": "For in-branch processing, RM verifies physical or digital signature and records it."
+    },
+    {
+      "id": "task_03_01",
+      "type": "service_task",
+      "name": "System Checks Account Balance/Securities",
+      "lane": "Core Banking Validation Engine",
+      "role_type": "System",
+      "risk_rating": "Low",
+      "original_text": "System checks account balance or available securities against transfer amount."
+    },
+    {
+      "id": "task_03_02",
+      "type": "service_task",
+      "name": "Regulatory Engine Checks AML/CFT Sanction Lists",
+      "lane": "Compliance Officer/System",
+      "role_type": "RegulatoryControl",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "regulatory_tag": "AML/CFT, OFSI, MAS AML Notices 626, FINMA AMLA",
+      "original_text": "Regulatory engine checks AML/CFT sanction lists for beneficiary details."
+    },
+    {
+      "id": "risk_control_mas_duediligence_01",
+      "type": "risk_control",
+      "name": "MAS Non-Resident Due Diligence Check",
+      "lane": "Compliance Officer",
+      "role_type": "RegulatoryControl",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "region_variance": "Singapore",
+      "regulatory_tag": "MAS AML Notices 626",
+      "original_text": "MAS AML Notices 626 mandate additional due diligence for non-resident outgoing transfers."
+    },
+    {
+      "id": "gateway_international_01",
+      "type": "exclusive_gateway",
+      "name": "Is Beneficiary International?",
+      "lane": "Compliance Officer/System",
+      "role_type": "System",
+      "original_text": "If beneficiary is international, tax and CRS rules are triggered for additional declarations."
+    },
+    {
+      "id": "task_03_03",
+      "type": "service_task",
+      "name": "Trigger Tax and CRS Rules for Declarations",
+      "lane": "Compliance Officer/System",
+      "role_type": "RegulatoryControl",
+      "risk_rating": "Medium",
+      "requires_compliance_log": true,
+      "regulatory_tag": "CRS, FINMA AMLA",
+      "original_text": "If beneficiary is international, tax and CRS rules are triggered for additional declarations."
+    },
+    {
+      "id": "risk_control_finma_kyc_01",
+      "type": "risk_control",
+      "name": "FINMA KYC Refresh Check (High-Value Outgoing)",
+      "lane": "Compliance Officer",
+      "role_type": "RegulatoryControl",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "region_variance": "Switzerland",
+      "regulatory_tag": "FINMA Circular 2016/7",
+      "original_text": "FINMA Circular 2016/7 requires KYC refresh check for all high-value outgoing transfers."
+    },
+    {
+      "id": "gateway_threshold_01",
+      "type": "exclusive_gateway",
+      "name": "Transfer Amount Exceeds Threshold?",
+      "lane": "System",
+      "role_type": "System",
+      "original_text": "System identifies eligibility for maker-checker based on predefined threshold."
+    },
+    {
+      "id": "task_04_01",
+      "type": "service_task",
+      "name": "Route Request to Back-Office Queue",
+      "lane": "Operations",
+      "role_type": "System",
+      "risk_rating": "Medium",
+      "original_text": "Request is routed to back-office queue for manual review."
+    },
+    {
+      "id": "task_04_02",
+      "type": "user_task",
+      "name": "Checker Reviews Supporting Documents",
+      "lane": "Compliance Checker",
+      "role_type": "Human",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "regulatory_tag": "RBI/FCA/MAS Segregation of Duties",
+      "original_text": "Checker reviews supporting documents or digital confirmations."
+    },
+    {
+      "id": "gateway_checker_01",
+      "type": "exclusive_gateway",
+      "name": "Checker Approved?",
+      "lane": "Compliance Checker",
+      "role_type": "Human",
+      "original_text": "Checker approves or rejects with comments stored as audit trail."
+    },
+    {
+      "id": "end_event_rejected_01",
+      "type": "end_event",
+      "name": "Transfer Rejected (Maker-Checker)",
+      "lane": "Operations",
+      "role_type": "Human",
+      "original_text": "Checker approves or rejects with comments stored as audit trail."
+    },
+    {
+      "id": "task_05_01",
+      "type": "service_task",
+      "name": "Core System Generates Ledger Entries",
+      "lane": "Settlement Engine",
+      "role_type": "System",
+      "risk_rating": "Medium",
+      "original_text": "Core system generates debit and credit transaction ledger entries."
+    },
+    {
+      "id": "task_05_02",
+      "type": "service_task",
+      "name": "Prepare Payment File (SWIFT/RTGS/NEFT/Instant)",
+      "lane": "Clearing House Integration Module",
+      "role_type": "System",
+      "risk_rating": "Medium",
+      "requires_compliance_log": true,
+      "regulatory_tag": "SWIFT, RTGS, NEFT, MAS (purpose codes)",
+      "original_text": "SWIFT/RTGS/NEFT or Instant Payment File is prepared for clearing network."
+    },
+    {
+      "id": "task_05_03",
+      "type": "service_task",
+      "name": "Mark Settlement Ready State",
+      "lane": "Core Banking System",
+      "role_type": "System",
+      "original_text": "System marks settlement ready state with timestamp."
+    },
+    {
+      "id": "task_06_01",
+      "type": "service_task",
+      "name": "External Clearing Network Acknowledges Receipt",
+      "lane": "Clearing House",
+      "role_type": "System",
+      "risk_rating": "Medium",
+      "original_text": "External clearing network (RTGS/NEFT/SWIFT) acknowledges receipt."
+    },
+    {
+      "id": "task_06_02",
+      "type": "service_task",
+      "name": "Core Banking Updates Ledger to 'Settled'",
+      "lane": "Core Banking System",
+      "role_type": "System",
+      "risk_rating": "Medium",
+      "original_text": "Core banking updates ledger entries from 'Pending' to 'Settled' status."
+    },
+    {
+      "id": "gateway_settlement_01",
+      "type": "exclusive_gateway",
+      "name": "Settlement Successful?",
+      "lane": "Core Banking System",
+      "role_type": "System",
+      "original_text": "Any failure receives a return code and flags the transaction for retry or investigation."
+    },
+    {
+      "id": "task_06_03",
+      "type": "service_task",
+      "name": "Handle Settlement Failure (Retry/Investigation)",
+      "lane": "Settlement Officer",
+      "role_type": "System",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "region_variance": "UK",
+      "original_text": "Any failure receives a return code and flags the transaction for retry or investigation."
+    },
+    {
+      "id": "end_event_failure_01",
+      "type": "end_event",
+      "name": "Transfer Settlement Failed",
+      "lane": "Settlement Officer",
+      "role_type": "System",
+      "original_text": "Any failure receives a return code and flags the transaction for retry or investigation."
+    },
+    {
+      "id": "task_06_04",
+      "type": "service_task",
+      "name": "Credit Beneficiary Account & Update Client Ledger",
+      "lane": "Core Banking System",
+      "role_type": "System",
+      "risk_rating": "Low",
+      "original_text": "Beneficiary account is credited and client ledger updated with final balance."
+    },
+    {
+      "id": "gateway_notification_type_01",
+      "type": "exclusive_gateway",
+      "name": "Requires Physical Confirmation?",
+      "lane": "System",
+      "role_type": "System",
+      "original_text": "For branch-assisted transactions, physical slip or printed confirmation is generated."
+    },
+    {
+      "id": "task_07_03",
+      "type": "user_task",
+      "name": "Generate Physical Confirmation Slip (Branch)",
+      "lane": "Branch Officer",
+      "role_type": "Human",
+      "original_text": "For branch-assisted transactions, physical slip or printed confirmation is generated."
+    },
+    {
+      "id": "task_07_01",
+      "type": "service_task",
+      "name": "System Triggers Client Notification (SMS/Email/Push)",
+      "lane": "Notification Engine",
+      "role_type": "System",
+      "risk_rating": "Low",
+      "original_text": "System triggers SMS/email/mobile push notification with confirmation ID."
+    },
+    {
+      "id": "task_07_02",
+      "type": "service_task",
+      "name": "Online Banking Statement Reflects Posting",
+      "lane": "Core Banking System",
+      "role_type": "System",
+      "risk_rating": "Low",
+      "original_text": "Online banking statement reflects the debit and credit posting."
+    },
+    {
+      "id": "task_07_04",
+      "type": "service_task",
+      "name": "Log Notification Delivery Status",
+      "lane": "Notification Engine",
+      "role_type": "System",
+      "risk_rating": "Low",
+      "original_text": "Notification delivery status logged and retried if bounced."
+    },
+    {
+      "id": "task_08_01",
+      "type": "service_task",
+      "name": "System Consolidates Logs",
+      "lane": "Audit Office/System",
+      "role_type": "System",
+      "risk_rating": "Low",
+      "requires_compliance_log": true,
+      "original_text": "System consolidates logs from initiation, authentication, approvals, and settlement layers."
+    },
+    {
+      "id": "task_08_02",
+      "type": "service_task",
+      "name": "Audit Archive Stored in Immutable Storage",
+      "lane": "System Archival Bot",
+      "role_type": "System",
+      "risk_rating": "Medium",
+      "requires_compliance_log": true,
+      "original_text": "Audit archive stored in immutable storage (WORM policy for 7–10 years as per regulation)."
+    },
+    {
+      "id": "task_08_03",
+      "type": "service_task",
+      "name": "Generate Compliance Reports for Regulator",
+      "lane": "Compliance Review Officer/System",
+      "role_type": "RegulatoryControl",
+      "risk_rating": "Medium",
+      "requires_compliance_log": true,
+      "original_text": "Compliance reports generated for regulator submission if monthly/quarterly filing is required."
+    },
+    {
+      "id": "gateway_aml_case_01",
+      "type": "exclusive_gateway",
+      "name": "Is High-Value Transfer for AML Case?",
+      "lane": "Compliance Review Officer/System",
+      "role_type": "System",
+      "original_text": "In case of high-value transfer, case entry created in AML case management system."
+    },
+    {
+      "id": "task_08_04",
+      "type": "service_task",
+      "name": "Create AML Case Entry",
+      "lane": "AML Case Management System",
+      "role_type": "FraudMonitoring",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "regulatory_tag": "AML",
+      "original_text": "In case of high-value transfer, case entry created in AML case management system."
+    },
+    {
+      "id": "end_01",
+      "type": "end_event",
+      "name": "Asset Transfer Process Completed",
+      "lane": "Audit Office",
+      "role_type": "System",
+      "original_text": "Completion of transaction or regulator inquiry trigger."
+    }
+  ],
+  "flows": [
+    { "from": "start_01", "to": "task_01_01", "flow_type": "sequence" },
+    { "from": "task_01_01", "to": "task_01_02", "flow_type": "sequence" },
+    { "from": "task_01_02", "to": "task_01_03", "flow_type": "sequence" },
+    { "from": "task_01_03", "to": "task_01_04", "flow_type": "sequence" },
+    { "from": "task_01_04", "to": "gateway_channel_01", "flow_type": "sequence" },
+    { "from": "gateway_channel_01", "to": "task_02_04", "flow_type": "conditional", "condition_label": "Yes, Branch-Assisted" },
+    { "from": "gateway_channel_01", "to": "task_02_01", "flow_type": "conditional", "condition_label": "No, Digital/Call Center" },
+    { "from": "task_02_01", "to": "task_02_02", "flow_type": "sequence" },
+    { "from": "task_02_02", "to": "gateway_fraud_01", "flow_type": "sequence" },
+    { "from": "gateway_fraud_01", "to": "task_02_03", "flow_type": "conditional", "condition_label": "Yes, High-Risk Pattern" },
+    { "from": "gateway_fraud_01", "to": "task_03_01", "flow_type": "conditional", "condition_label": "No, Low-Risk Pattern" },
+    { "from": "task_02_03", "to": "task_03_01", "flow_type": "sequence" },
+    { "from": "task_02_04", "to": "task_03_04", "flow_type": "sequence" },
+    { "from": "task_03_04", "to": "task_03_01", "flow_type": "sequence" },
+    { "from": "task_03_01", "to": "task_03_02", "flow_type": "sequence" },
+    { "from": "task_03_02", "to": "risk_control_mas_duediligence_01", "flow_type": "compliance_check_flow", "condition_label": "If Non-Resident Outgoing (Singapore)", "regulatory_exception_flag": true },
+    { "from": "risk_control_mas_duediligence_01", "to": "gateway_international_01", "flow_type": "sequence" },
+    { "from": "task_03_02", "to": "gateway_international_01", "flow_type": "sequence" },
+    { "from": "gateway_international_01", "to": "task_03_03", "flow_type": "conditional", "condition_label": "Yes, International" },
+    { "from": "gateway_international_01", "to": "gateway_threshold_01", "flow_type": "conditional", "condition_label": "No, Domestic" },
+    { "from": "task_03_03", "to": "risk_control_finma_kyc_01", "flow_type": "compliance_check_flow", "condition_label": "If High-Value Outgoing (Switzerland)", "regulatory_exception_flag": true },
+    { "from": "risk_control_finma_kyc_01", "to": "gateway_threshold_01", "flow_type": "sequence" },
+    { "from": "task_03_03", "to": "gateway_threshold_01", "flow_type": "sequence" },
+    { "from": "gateway_threshold_01", "to": "task_04_01", "flow_type": "conditional", "condition_label": "Yes, Exceeds Threshold" },
+    { "from": "gateway_threshold_01", "to": "task_05_01", "flow_type": "conditional", "condition_label": "No, Within Threshold" },
+    { "from": "task_04_01", "to": "task_04_02", "flow_type": "sequence" },
+    { "from": "task_04_02", "to": "gateway_checker_01", "flow_type": "sequence" },
+    { "from": "gateway_checker_01", "to": "task_05_01", "flow_type": "conditional", "condition_label": "Yes, Approved" },
+    { "from": "gateway_checker_01", "to": "end_event_rejected_01", "flow_type": "exception_path", "condition_label": "No, Rejected", "regulatory_exception_flag": true },
+    { "from": "task_05_01", "to": "task_05_02", "flow_type": "sequence" },
+    { "from": "task_05_02", "to": "task_05_03", "flow_type": "sequence" },
+    { "from": "task_05_03", "to": "task_06_01", "flow_type": "sequence" },
+    { "from": "task_06_01", "to": "task_06_02", "flow_type": "sequence" },
+    { "from": "task_06_02", "to": "gateway_settlement_01", "flow_type": "sequence" },
+    { "from": "gateway_settlement_01", "to": "task_06_03", "flow_type": "exception_path", "condition_label": "No, Failure", "regulatory_exception_flag": true },
+    { "from": "gateway_settlement_01", "to": "task_06_04", "flow_type": "conditional", "condition_label": "Yes, Successful" },
+    { "from": "task_06_03", "to": "end_event_failure_01", "flow_type": "sequence" },
+    { "from": "task_06_04", "to": "gateway_notification_type_01", "flow_type": "sequence" },
+    { "from": "gateway_notification_type_01", "to": "task_07_03", "flow_type": "conditional", "condition_label": "Yes, Physical Confirmation" },
+    { "from": "gateway_notification_type_01", "to": "task_07_01", "flow_type": "conditional", "condition_label": "No, Digital Confirmation" },
+    { "from": "task_07_03", "to": "task_07_02", "flow_type": "sequence" },
+    { "from": "task_07_01", "to": "task_07_02", "flow_type": "sequence" },
+    { "from": "task_07_02", "to": "task_07_04", "flow_type": "sequence" },
+    { "from": "task_07_04", "to": "task_08_01", "flow_type": "sequence" },
+    { "from": "task_08_01", "to": "task_08_02", "flow_type": "sequence" },
+    { "from": "task_08_02", "to": "task_08_03", "flow_type": "sequence" },
+    { "from": "task_08_03", "to": "gateway_aml_case_01", "flow_type": "sequence" },
+    { "from": "gateway_aml_case_01", "to": "task_08_04", "flow_type": "conditional", "condition_label": "Yes, High-Value" },
+    { "from": "gateway_aml_case_01", "to": "end_01", "flow_type": "conditional", "condition_label": "No, Standard Value" },
+    { "from": "task_08_04", "to": "end_01", "flow_type": "sequence" }
+  ],
+  "other": [
+    "Client fee breakdown must be visible prior to confirmation as per FINMA transparency rules. (UI/Disclosure Requirement)"
+  ]
+}

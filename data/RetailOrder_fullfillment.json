@@ -1,0 +1,174 @@
+{
+  "process_id": "PROC_RETAIL_ORDER_FULFILLMENT",
+  "process_name": "Online Retail Order Fulfillment",
+  "industry_domain": "E-commerce Retail",
+  "region": "North America",
+  "regulatory_reference": ["PCI-DSS", "GDPR", "Sales Tax Law", "Consumer Protection"],
+  "source": {
+    "document_name": "Ecomm_Fulfillment_Workflow.pdf",
+    "document_type": "Process Map",
+    "language": "en",
+    "version": "2.1"
+  },
+  "entities": [
+    {
+      "id": "START_EVENT_001",
+      "type": "start_event",
+      "name": "Customer Submits Order",
+      "lane": "Customer",
+      "role_type": "Human",
+      "original_text": "Customer completes checkout and submits payment for their online order.",
+      "region_variance": "Local",
+      "regulatory_tag": "PCI-DSS",
+      "sequence": 0
+    },
+    {
+      "id": "TASK_001",
+      "type": "service_task",
+      "name": "Payment Authorization & Inventory Check",
+      "lane": "E-commerce System",
+      "role_type": "System",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "original_text": "System authorizes payment and verifies stock availability for all ordered items.",
+      "region_variance": "Global",
+      "regulatory_tag": "Payment Security",
+      "sequence": 1
+    },
+    {
+      "id": "TASK_002",
+      "type": "exclusive_gateway",
+      "name": "Payment Status Check",
+      "lane": "E-commerce System",
+      "role_type": "System",
+      "original_text": "Decision point based on payment authorization status.",
+      "region_variance": "Global",
+      "regulatory_tag": "Financial Transaction",
+      "sequence": 2
+    },
+    {
+      "id": "TASK_003",
+      "type": "user_task",
+      "name": "Generate Pick List & Route to Warehouse",
+      "lane": "Order Management Team",
+      "role_type": "Human",
+      "risk_rating": "Medium",
+      "requires_compliance_log": true,
+      "original_text": "System generates optimized pick list and sends order details to the nearest warehouse for fulfillment.",
+      "region_variance": "Regional",
+      "regulatory_tag": "Logistics",
+      "sequence": 3
+    },
+    {
+      "id": "TASK_004",
+      "type": "manual_check",
+      "name": "Pick, Pack, & Quality Check",
+      "lane": "Warehouse Operator",
+      "role_type": "Human",
+      "risk_rating": "Medium",
+      "requires_compliance_log": false,
+      "original_text": "Items are picked from shelves, packed securely, and a final quality check is performed before labeling.",
+      "region_variance": "Local",
+      "regulatory_tag": "Consumer Protection",
+      "sequence": 4
+    },
+    {
+      "id": "TASK_005",
+      "type": "service_task",
+      "name": "Shipping Label Generation & Carrier Handoff",
+      "lane": "Shipping System",
+      "role_type": "System",
+      "risk_rating": "Low",
+      "requires_compliance_log": true,
+      "original_text": "System generates shipping label, updates tracking information, and notifies the chosen shipping carrier for pickup.",
+      "region_variance": "Global",
+      "regulatory_tag": "Data Privacy",
+      "sequence": 5
+    },
+    {
+      "id": "TASK_006",
+      "type": "audit_step",
+      "name": "Customer Tracking Notification",
+      "lane": "E-commerce System",
+      "role_type": "System",
+      "risk_rating": "Low",
+      "requires_compliance_log": true,
+      "original_text": "Automatic email or SMS sent to customer with shipping confirmation and tracking number.",
+      "region_variance": "Global",
+      "regulatory_tag": "GDPR",
+      "sequence": 6
+    },
+    {
+      "id": "END_EVENT_001",
+      "type": "end_event",
+      "name": "Order Shipped & Fulfilled",
+      "lane": "Logistics",
+      "role_type": "System",
+      "original_text": "Order marked as 'Shipped' and transaction finalized in the system.",
+      "region_variance": "Global",
+      "regulatory_tag": "Archive",
+      "sequence": 7
+    },
+    {
+      "id": "TASK_007",
+      "type": "end_event",
+      "name": "Order Cancelled (Payment Failed)",
+      "lane": "E-commerce System",
+      "role_type": "System",
+      "original_text": "Order is automatically cancelled due to failed payment or fraud suspicion.",
+      "region_variance": "Global",
+      "regulatory_tag": "Fraud Control",
+      "sequence": 99
+    }
+  ],
+  "flows": [
+    {
+      "from": "START_EVENT_001",
+      "to": "TASK_001",
+      "flow_type": "sequence",
+      "condition_label": "Order Placed"
+    },
+    {
+      "from": "TASK_001",
+      "to": "TASK_002",
+      "flow_type": "sequence",
+      "condition_label": "Processing Payment"
+    },
+    {
+      "from": "TASK_002",
+      "to": "TASK_003",
+      "flow_type": "conditional",
+      "condition_label": "Payment Authorized"
+    },
+    {
+      "from": "TASK_002",
+      "to": "TASK_007",
+      "flow_type": "conditional",
+      "condition_label": "Payment Failed"
+    },
+    {
+      "from": "TASK_003",
+      "to": "TASK_004",
+      "flow_type": "sequence",
+      "condition_label": "Pick List Sent"
+    },
+    {
+      "from": "TASK_004",
+      "to": "TASK_005",
+      "flow_type": "sequence",
+      "condition_label": "Packed & Ready"
+    },
+    {
+      "from": "TASK_005",
+      "to": "TASK_006",
+      "flow_type": "sequence",
+      "condition_label": "Shipped"
+    },
+    {
+      "from": "TASK_006",
+      "to": "END_EVENT_001",
+      "flow_type": "sequence",
+      "condition_label": "Customer Notified"
+    }
+  ]
+}

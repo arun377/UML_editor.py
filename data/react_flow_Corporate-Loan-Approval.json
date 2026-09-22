@@ -1,0 +1,249 @@
+[
+  {
+    "id": "proc_corporate_loan_approval",
+    "name": "Corporate Loan Approval Process",
+    "description": "Process in Corporate Banking (Global)",
+    "entryPoint": "n1",
+    "exitPoint": "n10",
+    "reference": "FCA, SEC, Basel III, KYC, AML",
+    "confidence": 1.0,
+    "nodes": [
+      {
+        "id": "n1",
+        "type": "startEvent",
+        "data": {
+          "label": "Loan Application Submitted",
+          "attributes": [
+            "Client submits corporate loan application via relationship manager or online portal."
+          ]
+        },
+        "size": {
+          "width": 100,
+          "height": 100
+        },
+        "position": {
+          "x": 200,
+          "y": 150
+        }
+      },
+      {
+        "id": "n2",
+        "type": "entity",
+        "data": {
+          "label": "Capture Loan Details & Initial Screening",
+          "attributes": [
+            "Record loan application details, client financials, and intended use. Perform initial credit eligibility screening."
+          ]
+        },
+        "size": {
+          "width": 160,
+          "height": 64
+        },
+        "position": {
+          "x": 400,
+          "y": 150
+        }
+      },
+      {
+        "id": "n3",
+        "type": "entity",
+        "data": {
+          "label": "Credit Risk Assessment",
+          "attributes": [
+            "Assess client's creditworthiness, financial ratios, collateral valuation, and risk rating."
+          ]
+        },
+        "size": {
+          "width": 160,
+          "height": 64
+        },
+        "position": {
+          "x": 600,
+          "y": 150
+        }
+      },
+      {
+        "id": "n4",
+        "type": "decision",
+        "data": {
+          "label": "Regulatory & Compliance Review",
+          "attributes": [
+            "Ensure AML/KYC compliance, cross-border regulatory approvals, and adherence to lending limits."
+          ]
+        },
+        "size": {
+          "width": 160,
+          "height": 64
+        },
+        "position": {
+          "x": 800,
+          "y": 150
+        }
+      },
+      {
+        "id": "n5",
+        "type": "entity",
+        "data": {
+          "label": "Collateral Verification & Valuation",
+          "attributes": [
+            "Verify pledged collateral and generate valuation reports through internal systems and external appraisers."
+          ]
+        },
+        "size": {
+          "width": 160,
+          "height": 64
+        },
+        "position": {
+          "x": 1000,
+          "y": 150
+        }
+      },
+      {
+        "id": "n6",
+        "type": "entity",
+        "data": {
+          "label": "Loan Committee Approval",
+          "attributes": [
+            "Present loan proposal to committee, review risk, collateral, and repayment plan. Committee approves, rejects, or requests modifications."
+          ]
+        },
+        "size": {
+          "width": 160,
+          "height": 64
+        },
+        "position": {
+          "x": 1200,
+          "y": 150
+        }
+      },
+      {
+        "id": "n7",
+        "type": "entity",
+        "data": {
+          "label": "Loan Disbursement & Documentation",
+          "attributes": [
+            "Prepare legal loan documents, execute agreements, and disburse funds into client account."
+          ]
+        },
+        "size": {
+          "width": 160,
+          "height": 64
+        },
+        "position": {
+          "x": 1400,
+          "y": 150
+        }
+      },
+      {
+        "id": "n8",
+        "type": "entity",
+        "data": {
+          "label": "Post-Disbursement Client Notification",
+          "attributes": [
+            "Notify client of loan approval and disbursement. Provide repayment schedule and contact details for queries."
+          ]
+        },
+        "size": {
+          "width": 160,
+          "height": 64
+        },
+        "position": {
+          "x": 1600,
+          "y": 150
+        }
+      },
+      {
+        "id": "n9",
+        "type": "entity",
+        "data": {
+          "label": "Record Archival & Audit Trail Maintenance",
+          "attributes": [
+            "Archive loan application, approvals, and documentation for audit and regulatory compliance."
+          ]
+        },
+        "size": {
+          "width": 160,
+          "height": 64
+        },
+        "position": {
+          "x": 1800,
+          "y": 150
+        }
+      },
+      {
+        "id": "n10",
+        "type": "endEvent",
+        "data": {
+          "label": "Close Loan Case",
+          "attributes": [
+            "Loan process closed and archived reference generated."
+          ]
+        },
+        "size": {
+          "width": 100,
+          "height": 100
+        },
+        "position": {
+          "x": 2000,
+          "y": 150
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "eSTART_EVENT_001-TASK_001",
+        "source": "n1",
+        "target": "n2",
+        "label": "Client Initiated"
+      },
+      {
+        "id": "eTASK_001-TASK_002",
+        "source": "n2",
+        "target": "n3",
+        "label": "Initial Screening Passed"
+      },
+      {
+        "id": "eTASK_002-TASK_003",
+        "source": "n3",
+        "target": "n4",
+        "label": "Credit Assessment Completed"
+      },
+      {
+        "id": "eTASK_003-TASK_004",
+        "source": "n4",
+        "target": "n5",
+        "label": "Compliance Cleared"
+      },
+      {
+        "id": "eTASK_004-TASK_005",
+        "source": "n5",
+        "target": "n6",
+        "label": "Collateral Verified"
+      },
+      {
+        "id": "eTASK_005-TASK_006",
+        "source": "n6",
+        "target": "n7",
+        "label": "Loan Approved"
+      },
+      {
+        "id": "eTASK_006-TASK_007",
+        "source": "n7",
+        "target": "n8",
+        "label": "Funds Disbursed"
+      },
+      {
+        "id": "eTASK_007-TASK_008",
+        "source": "n8",
+        "target": "n9",
+        "label": "Notification Sent"
+      },
+      {
+        "id": "eTASK_008-END_EVENT_001",
+        "source": "n9",
+        "target": "n10",
+        "label": "Archival Completed"
+      }
+    ]
+  }
+]

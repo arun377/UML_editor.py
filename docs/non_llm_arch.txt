@@ -1,0 +1,127 @@
+                     ┌────────────────────────────────────────┐
+                     │           NonLLMComparator             │
+                     │   (semantic comparing processes)       │
+                     └────────────────────────────────────────┘
+                                         │
+                                         ▼
+                         ┌────────────────────────────────┐
+                         │ compare_processes(A, B)        │
+                         │--------------------------------│
+                         │ the full pipeline              │
+                         └────────────────────────────────┘
+                                         │
+                                         ▼
+                ┌──────────────────────────────────────────────────────┐
+                │ 1️⃣ ACTIVITY SIMILARITY PHASE                         │
+                │   (understands what each step *means*)               │
+                └──────────────────────────────────────────────────────┘
+                                         │
+                                         ▼
+             ┌───────────────────────────────────────────────┐
+             │ Extract entities from each process            │
+             │   e.g. A.entities = [e1, e2, e3]              │
+             │        B.entities = [x1, x2, x3]              │
+             └───────────────────────────────────────────────┘
+                                         │
+                                         ▼
+             ┌───────────────────────────────────────────────┐
+             │ For each entity → build a descriptive text     │
+             │  "type | name | role | tag ..."                │
+             │   Example:                                     │
+             │     e1 → "task | Review Document | Manager"    │
+             └───────────────────────────────────────────────┘
+                                         │
+                                         ▼
+             ┌───────────────────────────────────────────────┐
+             │ Embed all entity texts using transformer       │
+             │ → turns text into meaning vectors              │
+             │   (so “Review Document” ≈ “Check Paperwork”)   │
+             └───────────────────────────────────────────────┘
+                                         │
+                                         ▼
+             ┌───────────────────────────────────────────────┐
+             │ Compute cosine similarity between A & B        │
+             │ → a big matrix of how similar each pair is     │
+             │   sim[i][j] = how close Ai and Bj are          │
+             └───────────────────────────────────────────────┘
+                                         │
+                                         ▼
+             ┌───────────────────────────────────────────────┐
+             │ Use Hungarian Algorithm (linear_sum_assignment)│
+             │ → find best 1-to-1 matches between A & B       │
+             │   based on max similarity                      │
+             └───────────────────────────────────────────────┘
+                                         │
+                                         ▼
+             ┌───────────────────────────────────────────────┐
+             │ Build ENTITY MAPPING list                     │
+             │   Example:                                    │
+             │   A1 ↦ B2 (score 0.93)                        │
+             │   A2 ↦ B1 (score 0.89)                        │
+             │   A3 ↦ B3 (score 0.95)                        │
+             └───────────────────────────────────────────────┘
+                                         │
+                                         ▼
+             ┌───────────────────────────────────────────────┐
+             │ Calculate average entity similarity            │
+             │ → activity_similarity_score = avg(best_pairs)  │
+             └───────────────────────────────────────────────┘
+                                         │
+                                         ▼
+                ┌──────────────────────────────────────────────────────┐
+                │ 2️⃣ FLOW SIMILARITY PHASE                           │
+                │   (checks if their connections line up)             │
+                └──────────────────────────────────────────────────────┘
+                                         │
+                                         ▼
+             ┌───────────────────────────────────────────────┐
+             │ Extract all flows (edges) from both processes  │
+             │ e.g.                                           │
+             │   A: (A1→A2), (A2→A3)                         │
+             │   B: (B2→B1), (B1→B3)                         │
+             └───────────────────────────────────────────────┘
+                                         │
+                                         ▼
+             ┌───────────────────────────────────────────────┐
+             │ Use ENTITY MAPPING from previous step          │
+             │   A1 ↦ B2, A2 ↦ B1, etc.                      │
+             │ This translates flows in Process A             │
+             │   (A1→A2) becomes (B2→B1)                     │
+             └───────────────────────────────────────────────┘
+                                         │
+                                         ▼
+             ┌───────────────────────────────────────────────┐
+             │ Compare translated A-flows with B-flows        │
+             │ → if (B2→B1) exists in B, that’s a match       │
+             │ Count how many matched                        │
+             └───────────────────────────────────────────────┘
+                                         │
+                                         ▼
+             ┌───────────────────────────────────────────────┐
+             │ flow_similarity_score = matched / total_flows  │
+             └───────────────────────────────────────────────┘
+                                         │
+                                         ▼
+                ┌──────────────────────────────────────────────────────┐
+                │ 3️⃣ FINAL COMBINATION                                │
+                │   (blend structure + semantics)                      │
+                └──────────────────────────────────────────────────────┘
+                                         │
+                                         ▼
+             ┌───────────────────────────────────────────────┐
+             │ process_similarity =                          │
+             │    0.7 * activity_similarity  +               │
+             │    0.3 * flow_similarity                      │
+             └───────────────────────────────────────────────┘
+                                         │
+                                         ▼
+             ┌───────────────────────────────────────────────┐
+             │ Final Output:                                 │
+             │ {                                             │
+             │   "process_similarity": 0.82,                 │
+             │   "entity_similarity": 0.88,                  │
+             │   "flow_similarity": 0.68,                    │
+             │   "entity_mapping": [...],                    │
+             │   "similar_flows": [...]                      │
+             │ }                                             │
+             └───────────────────────────────────────────────┘

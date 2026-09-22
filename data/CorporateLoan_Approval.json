@@ -1,0 +1,197 @@
+{
+  "process_id": "PROC_CORPORATE_LOAN_APPROVAL",
+  "process_name": "Corporate Loan Approval Process",
+  "industry_domain": "Corporate Banking",
+  "region": "Global",
+  "regulatory_reference": ["FCA", "SEC", "Basel III", "KYC", "AML"],
+  "source": {
+    "document_name": "Corporate_Loan_Approval_SOP.docx",
+    "document_type": "SOP",
+    "language": "en",
+    "version": "1.0"
+  },
+  "entities": [
+    {
+      "id": "START_EVENT_001",
+      "type": "start_event",
+      "name": "Loan Application Submitted",
+      "lane": "Client",
+      "role_type": "Human",
+      "original_text": "Client submits corporate loan application via relationship manager or online portal.",
+      "region_variance": "Global",
+      "regulatory_tag": "KYC",
+      "sequence": 0
+    },
+    {
+      "id": "TASK_001",
+      "type": "user_task",
+      "name": "Capture Loan Details & Initial Screening",
+      "lane": "Relationship Manager (RM)",
+      "role_type": "Human",
+      "risk_rating": "Medium",
+      "requires_compliance_log": true,
+      "original_text": "Record loan application details, client financials, and intended use. Perform initial credit eligibility screening.",
+      "region_variance": "Global",
+      "regulatory_tag": "KYC",
+      "sequence": 1
+    },
+    {
+      "id": "TASK_002",
+      "type": "manual_check",
+      "name": "Credit Risk Assessment",
+      "lane": "Credit Analyst",
+      "role_type": "Human",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "original_text": "Assess client's creditworthiness, financial ratios, collateral valuation, and risk rating.",
+      "region_variance": "Global",
+      "regulatory_tag": "Credit Risk",
+      "sequence": 2
+    },
+    {
+      "id": "TASK_003",
+      "type": "risk_control",
+      "name": "Regulatory & Compliance Review",
+      "lane": "Compliance Officer",
+      "role_type": "RegulatoryControl",
+      "risk_rating": "Critical",
+      "requires_compliance_log": true,
+      "original_text": "Ensure AML/KYC compliance, cross-border regulatory approvals, and adherence to lending limits.",
+      "region_variance": "Global",
+      "regulatory_tag": "AML",
+      "sequence": 3
+    },
+    {
+      "id": "TASK_004",
+      "type": "service_task",
+      "name": "Collateral Verification & Valuation",
+      "lane": "Operations Specialist",
+      "role_type": "System",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "original_text": "Verify pledged collateral and generate valuation reports through internal systems and external appraisers.",
+      "region_variance": "Global",
+      "regulatory_tag": "Market Risk",
+      "sequence": 4
+    },
+    {
+      "id": "TASK_005",
+      "type": "user_task",
+      "name": "Loan Committee Approval",
+      "lane": "Loan Committee",
+      "role_type": "Human",
+      "risk_rating": "Critical",
+      "requires_compliance_log": true,
+      "original_text": "Present loan proposal to committee, review risk, collateral, and repayment plan. Committee approves, rejects, or requests modifications.",
+      "region_variance": "Global",
+      "regulatory_tag": "Operational Risk",
+      "sequence": 5
+    },
+    {
+      "id": "TASK_006",
+      "type": "service_task",
+      "name": "Loan Disbursement & Documentation",
+      "lane": "Operations Team",
+      "role_type": "System",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "original_text": "Prepare legal loan documents, execute agreements, and disburse funds into client account.",
+      "region_variance": "Global",
+      "regulatory_tag": "Operational Risk",
+      "sequence": 6
+    },
+    {
+      "id": "TASK_007",
+      "type": "user_task",
+      "name": "Post-Disbursement Client Notification",
+      "lane": "Relationship Manager (RM)",
+      "role_type": "Human",
+      "risk_rating": "Low",
+      "requires_compliance_log": true,
+      "original_text": "Notify client of loan approval and disbursement. Provide repayment schedule and contact details for queries.",
+      "region_variance": "Global",
+      "regulatory_tag": "Client Communication",
+      "sequence": 7
+    },
+    {
+      "id": "TASK_008",
+      "type": "audit_step",
+      "name": "Record Archival & Audit Trail Maintenance",
+      "lane": "Audit Controller",
+      "role_type": "AuditCheckpoint",
+      "risk_rating": "Medium",
+      "requires_compliance_log": true,
+      "original_text": "Archive loan application, approvals, and documentation for audit and regulatory compliance.",
+      "region_variance": "Global",
+      "regulatory_tag": "Record Retention",
+      "sequence": 8
+    },
+    {
+      "id": "END_EVENT_001",
+      "type": "end_event",
+      "name": "Close Loan Case",
+      "lane": "System",
+      "role_type": "System",
+      "original_text": "Loan process closed and archived reference generated.",
+      "region_variance": "Global",
+      "regulatory_tag": "Archive",
+      "sequence": 9
+    }
+  ],
+  "flows": [
+    {
+      "from": "START_EVENT_001",
+      "to": "TASK_001",
+      "flow_type": "sequence",
+      "condition_label": "Client Initiated"
+    },
+    {
+      "from": "TASK_001",
+      "to": "TASK_002",
+      "flow_type": "sequence",
+      "condition_label": "Initial Screening Passed"
+    },
+    {
+      "from": "TASK_002",
+      "to": "TASK_003",
+      "flow_type": "sequence",
+      "condition_label": "Credit Assessment Completed"
+    },
+    {
+      "from": "TASK_003",
+      "to": "TASK_004",
+      "flow_type": "sequence",
+      "condition_label": "Compliance Cleared"
+    },
+    {
+      "from": "TASK_004",
+      "to": "TASK_005",
+      "flow_type": "sequence",
+      "condition_label": "Collateral Verified"
+    },
+    {
+      "from": "TASK_005",
+      "to": "TASK_006",
+      "flow_type": "sequence",
+      "condition_label": "Loan Approved"
+    },
+    {
+      "from": "TASK_006",
+      "to": "TASK_007",
+      "flow_type": "sequence",
+      "condition_label": "Funds Disbursed"
+    },
+    {
+      "from": "TASK_007",
+      "to": "TASK_008",
+      "flow_type": "sequence",
+      "condition_label": "Notification Sent"
+    },
+    {
+      "from": "TASK_008",
+      "to": "END_EVENT_001",
+      "flow_type": "sequence",
+      "condition_label": "Archival Completed"
+    }
+  ]
+}

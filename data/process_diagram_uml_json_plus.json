@@ -1,0 +1,479 @@
+{
+  "process_id": "RB-AT-001",
+  "process_name": "Retail Banking Asset Transfer",
+  "industry_domain": "Retail Banking",
+  "region": "Global (UK, Singapore, Switzerland overlays)",
+  "regulatory_reference": [
+    "PSD2 / SCA (FCA)",
+    "OFSI Sanctions List",
+    "MAS TRM Guidelines",
+    "MAS AML Notice 626",
+    "FINMA Circular 2016/7",
+    "FINMA AMLA",
+    "OECD CRS",
+    "AML/CFT Screening"
+  ],
+  "source": {
+    "document_name": "Retail_Banking_Asset_Transfer_SOP_Expanded_v2.docx",
+    "document_type": "SOP",
+    "language": "en",
+    "version": "v2"
+  },
+  "entities": [
+    {
+      "id": "E_START",
+      "type": "start_event",
+      "name": "Transfer Initiated",
+      "lane": "Client",
+      "role_type": "Human",
+      "risk_rating": "Low",
+      "requires_compliance_log": false,
+      "original_text": "Client accesses channel and selects 'Transfer Assets/Cash'.",
+      "region_variance": null,
+      "regulatory_tag": null,
+      "sequence": 1,
+      "x": 392.38575,
+      "y": -1114.8013749999998
+    },
+    {
+      "id": "T_CAPTURE_REQ",
+      "type": "user_task",
+      "name": "Capture Transfer Request",
+      "lane": "Digital Banking / Branch",
+      "role_type": "Human",
+      "risk_rating": "Medium",
+      "requires_compliance_log": true,
+      "original_text": "Inputs beneficiary, IBAN/SWIFT, amount; mandatory field checks; ticket ID generated.",
+      "region_variance": null,
+      "regulatory_tag": null,
+      "sequence": 2,
+      "x": 352.843,
+      "y": -904.9206249999999
+    },
+    {
+      "id": "T_AUTH_FRAUD",
+      "type": "service_task",
+      "name": "Authenticate and Fraud Screen",
+      "lane": "Authentication Engine / Fraud Engine",
+      "role_type": "System",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "original_text": "MFA (OTP/biometric/PIN); fraud engine analyzes metadata and risk profile.",
+      "region_variance": null,
+      "regulatory_tag": "SCA/PSD2; Fraud Monitoring",
+      "sequence": 3,
+      "x": 334.59250000000014,
+      "y": -620.517
+    },
+    {
+      "id": "G_RISK_PATTERN",
+      "type": "exclusive_gateway",
+      "name": "High-Risk Pattern?",
+      "lane": "Fraud Monitoring",
+      "role_type": "FraudMonitoring",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "original_text": "For high-risk patterns, tag for manual review before execution.",
+      "region_variance": null,
+      "regulatory_tag": null,
+      "sequence": 4,
+      "x": 730.0199999999999,
+      "y": -409.11537499999986
+    },
+    {
+      "id": "T_MANUAL_REVIEW",
+      "type": "manual_check",
+      "name": "Manual Fraud Review",
+      "lane": "Fraud Monitoring Officer",
+      "role_type": "Human",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "original_text": "Secondary RM approval / dual authentication captured for branch-assisted flow.",
+      "region_variance": null,
+      "regulatory_tag": null,
+      "sequence": 5,
+      "x": 401.51099999999997,
+      "y": -330.0298749999999
+    },
+    {
+      "id": "T_COMPLIANCE_SCREEN",
+      "type": "service_task",
+      "name": "Validation & Compliance Screening",
+      "lane": "Core Banking / Compliance",
+      "role_type": "System",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "original_text": "Balance check; AML/CFT sanctions screening; CRS rules for international beneficiary; signature verification if in-branch.",
+      "region_variance": null,
+      "regulatory_tag": "AML/CFT, CRS",
+      "sequence": 6,
+      "x": 409.1153749999999,
+      "y": -129.27437499999996
+    },
+    {
+      "id": "G_INTL_BENEFICIARY",
+      "type": "exclusive_gateway",
+      "name": "International Beneficiary?",
+      "lane": "Compliance",
+      "role_type": "RegulatoryControl",
+      "risk_rating": "Medium",
+      "requires_compliance_log": true,
+      "original_text": "If beneficiary is international, trigger tax and CRS declarations.",
+      "region_variance": null,
+      "regulatory_tag": null,
+      "sequence": 7,
+      "x": 1.5208750000000322,
+      "y": -152.08749999999995
+    },
+    {
+      "id": "G_THRESHOLD_CHECK",
+      "type": "exclusive_gateway",
+      "name": "Exceeds Threshold / High-Risk?",
+      "lane": "Operations",
+      "role_type": "RiskAssessment",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "original_text": "System identifies eligibility for maker-checker based on predefined threshold or risk.",
+      "region_variance": null,
+      "regulatory_tag": null,
+      "sequence": 8,
+      "x": 62.355874999999955,
+      "y": 180.98412499999998
+    },
+    {
+      "id": "T_MAKER_REVIEW",
+      "type": "task",
+      "name": "Maker Review",
+      "lane": "Back Office",
+      "role_type": "Human",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "original_text": "Request routed to back-office queue for manual review.",
+      "region_variance": null,
+      "regulatory_tag": null,
+      "sequence": 9,
+      "x": -129.27437499999996,
+      "y": 343.71774999999997
+    },
+    {
+      "id": "T_CHECKER_APPROVAL",
+      "type": "task",
+      "name": "Checker Approval",
+      "lane": "Compliance Checker",
+      "role_type": "Human",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "original_text": "Checker reviews documents and approves/rejects; comments stored as audit trail.",
+      "region_variance": null,
+      "regulatory_tag": "Dual Control (RBI/FCA/MAS)",
+      "sequence": 10,
+      "x": -63.87674999999999,
+      "y": 527.743625
+    },
+    {
+      "id": "T_SETTLEMENT_INSTR",
+      "type": "service_task",
+      "name": "Generate Settlement Instructions",
+      "lane": "Settlement Engine",
+      "role_type": "System",
+      "risk_rating": "Medium",
+      "requires_compliance_log": true,
+      "original_text": "Generate debit/credit entries; prepare SWIFT/RTGS/NEFT; MT103 for cross-border; mark settlement-ready.",
+      "region_variance": null,
+      "regulatory_tag": "SWIFT Compliance",
+      "sequence": 11,
+      "x": 223.568625,
+      "y": 354.36387499999995
+    },
+    {
+      "id": "T_CLEARING_POSTING",
+      "type": "service_task",
+      "name": "Clearing & Final Posting",
+      "lane": "Clearing House / Core Banking",
+      "role_type": "System",
+      "risk_rating": "Medium",
+      "requires_compliance_log": true,
+      "original_text": "Clearing network acknowledges; ledger moves Pending\u00e2\u2020\u2019Settled; failures return code for retry/investigation; beneficiary credited.",
+      "region_variance": null,
+      "regulatory_tag": null,
+      "sequence": 12,
+      "x": 337.63424999999995,
+      "y": 559.682
+    },
+    {
+      "id": "G_CLEARING_SUCCESS",
+      "type": "exclusive_gateway",
+      "name": "Clearing Successful?",
+      "lane": "Settlement",
+      "role_type": "RiskAssessment",
+      "risk_rating": "Medium",
+      "requires_compliance_log": true,
+      "original_text": "Any failure receives return code and flags transaction for retry or investigation.",
+      "region_variance": null,
+      "regulatory_tag": null,
+      "sequence": 13,
+      "x": 749.7913749999999,
+      "y": 215.96424999999994
+    },
+    {
+      "id": "T_CLIENT_NOTIFICATION",
+      "type": "service_task",
+      "name": "Notify Client & Update Statement",
+      "lane": "Notification Engine",
+      "role_type": "System",
+      "risk_rating": "Low",
+      "requires_compliance_log": true,
+      "original_text": "Send SMS/email/push with confirmation ID; statement updated; delivery log archived.",
+      "region_variance": null,
+      "regulatory_tag": null,
+      "sequence": 14,
+      "x": 793.89675,
+      "y": 497.32612499999993
+    },
+    {
+      "id": "T_AUDIT_ARCHIVE",
+      "type": "audit_step",
+      "name": "Audit Trail & Archival",
+      "lane": "Audit / Compliance",
+      "role_type": "AuditCheckpoint",
+      "risk_rating": "Critical",
+      "requires_compliance_log": true,
+      "original_text": "Consolidate logs; immutable archive (WORM 7\u00e2\u20ac\u201c10 yrs); generate compliance reports; AML case creation for high-value transfers.",
+      "region_variance": null,
+      "regulatory_tag": "Record Retention / AML",
+      "sequence": 15,
+      "x": 541.2992499999998,
+      "y": 749.0640000000001
+    },
+    {
+      "id": "E_END",
+      "type": "end_event",
+      "name": "Transfer Completed",
+      "lane": "Client",
+      "role_type": "Human",
+      "risk_rating": "Low",
+      "requires_compliance_log": false,
+      "original_text": "Final settled status recorded and confirmation generated.",
+      "region_variance": null,
+      "regulatory_tag": null,
+      "sequence": 16,
+      "x": 244.86087500000002,
+      "y": 760.4375
+    },
+    {
+      "id": "RC_UK_FCA",
+      "type": "risk_control",
+      "name": "UK FCA SCA & OFSI",
+      "lane": "Compliance",
+      "role_type": "RegulatoryControl",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "original_text": "PSD2/SCA; breach reporting within 48h; OFSI sanctions list screening.",
+      "region_variance": "UK",
+      "regulatory_tag": "PSD2/SCA,OFSI",
+      "sequence": 17,
+      "x": 705.1569999999999,
+      "y": -612.7142499999999
+    },
+    {
+      "id": "RC_SG_MAS",
+      "type": "risk_control",
+      "name": "Singapore MAS TRM & AML",
+      "lane": "Compliance",
+      "role_type": "RegulatoryControl",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "original_text": "TRM anomaly alerts; SWIFT purpose codes; AML Notice 626 enhanced due diligence.",
+      "region_variance": "Singapore",
+      "regulatory_tag": "MAS TRM, AML 626",
+      "sequence": 18,
+      "x": 508.1044999999999,
+      "y": 72.86974999999998
+    },
+    {
+      "id": "RC_CH_FINMA",
+      "type": "risk_control",
+      "name": "Switzerland FINMA KYC & Transparency",
+      "lane": "Compliance",
+      "role_type": "RegulatoryControl",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "original_text": "KYC refresh for high-value; fee transparency; declaration of economic beneficiary.",
+      "region_variance": "Switzerland",
+      "regulatory_tag": "FINMA 2016/7, AMLA",
+      "sequence": 19,
+      "x": 726.2486249999998,
+      "y": -131.01387500000004
+    }
+  ],
+  "flows": [
+    {
+      "from": "E_START",
+      "to": "T_CAPTURE_REQ",
+      "flow_type": "sequence",
+      "condition_label": "",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "T_CAPTURE_REQ",
+      "to": "T_AUTH_FRAUD",
+      "flow_type": "sequence",
+      "condition_label": "",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "T_AUTH_FRAUD",
+      "to": "G_RISK_PATTERN",
+      "flow_type": "sequence",
+      "condition_label": "",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "G_RISK_PATTERN",
+      "to": "T_MANUAL_REVIEW",
+      "flow_type": "conditional",
+      "condition_label": "High Risk",
+      "regulatory_exception_flag": true
+    },
+    {
+      "from": "G_RISK_PATTERN",
+      "to": "T_COMPLIANCE_SCREEN",
+      "flow_type": "conditional",
+      "condition_label": "Low/Normal Risk",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "T_MANUAL_REVIEW",
+      "to": "T_COMPLIANCE_SCREEN",
+      "flow_type": "sequence",
+      "condition_label": "",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "T_COMPLIANCE_SCREEN",
+      "to": "G_INTL_BENEFICIARY",
+      "flow_type": "sequence",
+      "condition_label": "",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "G_INTL_BENEFICIARY",
+      "to": "T_COMPLIANCE_SCREEN",
+      "flow_type": "compliance_check_flow",
+      "condition_label": "Collect CRS/Tax Declarations",
+      "regulatory_exception_flag": true
+    },
+    {
+      "from": "G_INTL_BENEFICIARY",
+      "to": "G_THRESHOLD_CHECK",
+      "flow_type": "conditional",
+      "condition_label": "Domestic or Declarations Complete",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "T_COMPLIANCE_SCREEN",
+      "to": "G_THRESHOLD_CHECK",
+      "flow_type": "sequence",
+      "condition_label": "",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "G_THRESHOLD_CHECK",
+      "to": "T_MAKER_REVIEW",
+      "flow_type": "conditional",
+      "condition_label": "Exceeds Threshold/High Risk",
+      "regulatory_exception_flag": true
+    },
+    {
+      "from": "T_MAKER_REVIEW",
+      "to": "T_CHECKER_APPROVAL",
+      "flow_type": "sequence",
+      "condition_label": "",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "T_CHECKER_APPROVAL",
+      "to": "T_SETTLEMENT_INSTR",
+      "flow_type": "conditional",
+      "condition_label": "Approved",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "T_CHECKER_APPROVAL",
+      "to": "E_END",
+      "flow_type": "conditional",
+      "condition_label": "Rejected",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "G_THRESHOLD_CHECK",
+      "to": "T_SETTLEMENT_INSTR",
+      "flow_type": "conditional",
+      "condition_label": "Below Threshold & Low Risk",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "T_SETTLEMENT_INSTR",
+      "to": "T_CLEARING_POSTING",
+      "flow_type": "sequence",
+      "condition_label": "",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "T_CLEARING_POSTING",
+      "to": "G_CLEARING_SUCCESS",
+      "flow_type": "sequence",
+      "condition_label": "",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "G_CLEARING_SUCCESS",
+      "to": "T_CLIENT_NOTIFICATION",
+      "flow_type": "conditional",
+      "condition_label": "Success",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "G_CLEARING_SUCCESS",
+      "to": "T_SETTLEMENT_INSTR",
+      "flow_type": "exception_path",
+      "condition_label": "Failure/Retry",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "T_CLIENT_NOTIFICATION",
+      "to": "T_AUDIT_ARCHIVE",
+      "flow_type": "sequence",
+      "condition_label": "",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "T_AUDIT_ARCHIVE",
+      "to": "E_END",
+      "flow_type": "sequence",
+      "condition_label": "",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "RC_UK_FCA",
+      "to": "T_AUTH_FRAUD",
+      "flow_type": "compliance_check_flow",
+      "condition_label": "",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "RC_SG_MAS",
+      "to": "T_SETTLEMENT_INSTR",
+      "flow_type": "compliance_check_flow",
+      "condition_label": "",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "RC_CH_FINMA",
+      "to": "T_COMPLIANCE_SCREEN",
+      "flow_type": "compliance_check_flow",
+      "condition_label": "",
+      "regulatory_exception_flag": false
+    }
+  ]
+}

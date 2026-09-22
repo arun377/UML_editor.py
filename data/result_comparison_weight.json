@@ -1,0 +1,695 @@
+{
+  "status": "success",
+  "results": {
+    "NodeEdgeAttribute": {
+      "status": "success",
+      "result": {
+        "entity_similarity": 0.8133,
+        "flow_similarity": 1,
+        "entity_mapping": [
+          {
+            "match_id": 1,
+            "p1_id": "CATP_PB_001",
+            "p1_step_id": "E_001",
+            "p2_id": "RB_AT_SOP_001",
+            "p2_step_id": "start_001",
+            "score": 0.7851,
+            "p1_text": "Client Instruction Initiated | Triggered when the client submits a transfer instruction. | start_event | Client | Human | {} | no_compliance",
+            "p2_text": "Client Initiates Asset Transfer | Client Initiates Asset Transfer Request | start_event | Client | Human | {} | no_compliance",
+            "explanation": {
+              "match_id": 1,
+              "reason": "Both entities are start events, indicating the initiation of an asset transfer process by the client.",
+              "key_similarities": [
+                "start_event",
+                "Client",
+                "Initiated/Initiates",
+                "Instruction/Asset Transfer"
+              ],
+              "confidence": "high"
+            }
+          },
+          {
+            "match_id": 2,
+            "p1_id": "CATP_PB_001",
+            "p1_step_id": "E_002",
+            "p2_id": "RB_AT_SOP_001",
+            "p2_step_id": "task_002",
+            "score": 0.7409,
+            "p1_text": "Client Instruction Receipt | • Purpose: Capture and log the client’s request to transfer securities or cash assets. • Triggers & Inputs: Triggered when the client submits a transfer instruction via RM, digital portal, secure email, or signed form. • Personas & RACI: RM (Responsible), Ops Supervisor (Accountable), Compliance (Consulted), Client (Informed). • Data Elements & Validations: Client Account ID, Asset Identifier (ISIN/CUSIP), Quantity, Cash Amount, Destination Account. Validate format, authorization, and identity match. • Variations / Scenarios: Internal vs external transfer, expedited requests, incomplete instruction scenarios. • Controls / Risks & Mitigations: Fraud risk mitigated by channel authentication; misinterpretation risk mitigated by standardized templates and dual confirmation. • Outputs / Evidence & System of Record: Instruction reference generated in CRM/core system and archived copy stored with timestamp. | user_task | RM | Human | {'triggers_inputs': 'Client submits a transfer instruction via RM, digital portal, secure email, or signed form', 'data_elements_validations': 'Client Account ID, Asset Identifier (ISIN/CUSIP), Quantity, Cash Amount, Destination Account. Validate format, authorization, and identity match.', 'controls_risks_mitigations': 'Fraud risk mitigated by channel authentication; misinterpretation risk mitigated by standardized templates and dual confirmation.', 'outputs_evidence': 'Instruction reference generated in CRM/core system and archived copy stored with timestamp'} | compliance_required",
+            "p2_text": "Identity Authentication and Fraud Screening | Sub-Steps: \n- System triggers multi-factor authentication (MFA) including OTP, biometric, or secure PIN. \n- Fraud engine analyzes transfer metadata against historical activity and risk profile. \n- For high-risk patterns, transaction is tagged for manual review before execution. \n- In case of branch-assisted process, dual authentication by RM and client signature is \ncaptured. \nPurpose: To prevent unauthorized transfers and detect fraud attempts in real-time. \nTriggers & Inputs: Submission of a request involving monetary movement or flagged risk \npattern. \nPersonas & RACI: Client, Authentication Engine, Fraud Monitoring Officer. \nData Elements & Validation Rules: Device fingerprint, IP address metadata, OTP token, \nfraud score, geolocation. \nVariations / Scenarios: Low-risk instant authentication, high-risk secondary RM approval, \ninternational transaction enhanced authentication. \nControls / Risks: Failed authentication lock, anomaly detection flag escalation, regulatory \nalert trigger. \nOutputs / Evidence: Authentication log and fraud score entry stored with timestamp. | service_task | Authentication Engine/Fraud Monitoring Officer | System | {'triggers': 'Submission of a request involving monetary movement or flagged risk pattern', 'personas': ['Client', 'Authentication Engine', 'Fraud Monitoring Officer'], 'data_elements': ['Device fingerprint', 'IP address metadata', 'OTP token', 'fraud score', 'geolocation'], 'controls': ['Failed authentication lock', 'anomaly detection flag escalation', 'regulatory alert trigger'], 'outputs': 'Authentication log and fraud score entry stored with timestamp'} | compliance_required",
+            "explanation": {
+              "match_id": 2,
+              "reason": "These steps represent initial processing after client instruction, though one is a user task for receipt and the other a service task for automated identity and fraud screening.",
+              "key_similarities": [
+                "initial processing",
+                "Client Instruction/Identity"
+              ],
+              "confidence": "low"
+            }
+          },
+          {
+            "match_id": 3,
+            "p1_id": "CATP_PB_001",
+            "p1_step_id": "E_003",
+            "p2_id": "RB_AT_SOP_001",
+            "p2_step_id": "task_004",
+            "score": 0.8745,
+            "p1_text": "Instruction Eligibility & Completeness Check | • Purpose: Validate completeness and eligibility before progressing. • Triggers & Inputs: Triggered immediately post-logging of instruction. • Personas & RACI: Ops Intake Analyst (Responsible), Ops Lead (Accountable), Compliance (Consulted), RM (Informed). • Data Elements & Validations: Check account status, asset transferability, sufficient balance, destination details, sanction screening trigger. • Variations / Scenarios: Missing information returned to RM; locked assets due to corporate events flagged and held. • Controls / Risks & Mitigations: Compliance breach risk mitigated via automated sanction screening; processing risk mitigated via maker-checker. • Outputs / Evidence & System of Record: Validation status updated in workflow tool and exception case logged when returned. | user_task | Ops Intake Analyst | Human | {'triggers_inputs': 'Triggered immediately post-logging of instruction', 'data_elements_validations': 'Check account status, asset transferability, sufficient balance, destination details, sanction screening trigger.', 'controls_risks_mitigations': 'Compliance breach risk mitigated via automated sanction screening; processing risk mitigated via maker-checker.', 'outputs_evidence': 'Validation status updated in workflow tool and exception case logged when returned'} | compliance_required",
+            "p2_text": "Maker-Checker Approval Workflow | Sub-Steps: \n- System identifies eligibility for maker-checker based on predefined threshold. \n- Request is routed to back-office queue for manual review. \n- Checker reviews supporting documents or digital confirmations. \n- Checker approves or rejects with comments stored as audit trail. \nPurpose: Govern high-value transfers with dual control to minimize financial risk. \nTriggers & Inputs: Transfer amount exceeds preset threshold or flagged as high-risk. \nPersonas & RACI: Back-office Maker, Compliance Checker, Operations Supervisor. \nData Elements & Validation Rules: Threshold flag status, escalation comments, approval \ntimestamps. \nVariations / Scenarios: Auto bypass for pre-approved clients, mandatory escalation for \npolitically exposed persons. \nControls / Risks: RBI/FCA/MAS mandated dual approval procedures, system-enforced \nsegregation of duties. \nOutputs / Evidence: Checker approval status and digital signature recorded in system logs. | user_task | Back-office Maker/Compliance Checker/Operations Supervisor | Human | {'triggers': 'Transfer amount exceeds preset threshold or flagged as high-risk', 'personas': ['Back-office Maker', 'Compliance Checker', 'Operations Supervisor'], 'data_elements': ['Threshold flag status', 'escalation comments', 'approval timestamps'], 'controls': ['RBI/FCA/MAS mandated dual approval procedures', 'system-enforced segregation of duties'], 'outputs': 'Checker approval status and digital signature recorded in system logs'} | compliance_required",
+            "explanation": {
+              "match_id": 3,
+              "reason": "Both are user tasks involving critical validation or approval workflows, ensuring the instruction's eligibility, completeness, or requiring a maker-checker review.",
+              "key_similarities": [
+                "user_task",
+                "Instruction/Approval",
+                "Check/Workflow"
+              ],
+              "confidence": "medium"
+            }
+          },
+          {
+            "match_id": 4,
+            "p1_id": "CATP_PB_001",
+            "p1_step_id": "E_006",
+            "p2_id": "RB_AT_SOP_001",
+            "p2_step_id": "risk_control_sg_003",
+            "score": 0.8031,
+            "p1_text": "KYC/AML & Regulatory Compliance Confirmation | • Purpose: Ensure no regulatory violations or AML risks exist for the transfer. • Triggers & Inputs: Triggered after eligibility clearance from Step 2. • Personas & RACI: Compliance Officer (Responsible), Ops Lead (Accountable), RM (Consulted), Audit (Informed). • Data Elements & Validations: Review KYC last update date, AML risk rating, PEP status, jurisdiction-based regulatory restrictions. • Variations / Scenarios: High-risk or cross-border cases require enhanced review and compliance escalation. • Controls / Risks & Mitigations: AML breach risk mitigated with automated checks; approvals recorded. • Outputs / Evidence & System of Record: Compliance clearance flag logged in compliance module with timestamp. | risk_control | Compliance Officer | RegulatoryControl | {'triggers_inputs': 'Triggered after eligibility clearance from Step 2', 'data_elements_validations': 'Review KYC last update date, AML risk rating, PEP status, jurisdiction-based regulatory restrictions.', 'controls_risks_mitigations': 'AML breach risk mitigated with automated checks; approvals recorded.', 'outputs_evidence': 'Compliance clearance flag logged in compliance module with timestamp'} | compliance_required",
+            "p2_text": "MAS AML 626 Due Diligence | MAS AML Notices 626 mandate additional due diligence for non-resident outgoing transfers. | risk_control | Compliance | RegulatoryControl | {} | compliance_required",
+            "explanation": {
+              "match_id": 4,
+              "reason": "Both are risk control steps focused on Anti-Money Laundering (AML), Know Your Customer (KYC), and broader regulatory compliance or due diligence.",
+              "key_similarities": [
+                "risk_control",
+                "KYC/AML",
+                "Regulatory Compliance/Due Diligence"
+              ],
+              "confidence": "high"
+            }
+          },
+          {
+            "match_id": 5,
+            "p1_id": "CATP_PB_001",
+            "p1_step_id": "E_008",
+            "p2_id": "RB_AT_SOP_001",
+            "p2_step_id": "task_001",
+            "score": 0.7699,
+            "p1_text": "Counterparty Coordination & Transfer Booking | • Purpose: Coordinate with receiving custodian and book transfer in system. • Triggers & Inputs: Triggered upon feasibility confirmation. • Personas & RACI: Settlement Specialist (Responsible), Ops Head (Accountable), Compliance (Consulted), Counterparty Ops (Informed). • Data Elements & Validations: Validate BIC/SWIFT details, counterparty custodian code, instruction format compliance. • Variations / Scenarios: Internal booking vs SWIFT external booking, domestic vs cross-border variations. • Controls / Risks & Mitigations: Booking errors mitigated via SWIFT template validation and maker-checker controls. • Outputs / Evidence & System of Record: Booking confirmation stored in core system; SWIFT logs retained for audit. | user_task | Settlement Specialist | Human | {'triggers_inputs': 'Triggered upon feasibility confirmation', 'data_elements_validations': 'Validate BIC/SWIFT details, counterparty custodian code, instruction format compliance.', 'controls_risks_mitigations': 'Booking errors mitigated via SWIFT template validation and maker-checker controls.', 'outputs_evidence': 'Booking confirmation stored in core system; SWIFT logs retained for audit.'} | compliance_required",
+            "p2_text": "Client Initiates Asset Transfer Request | Sub-Steps: \n- Client accesses channel (Digital Banking, Branch, Call Center). \n- Selects 'Transfer Assets/Cash' function based on asset type and destination. \n- Inputs transfer details such as beneficiary, account number, IBAN/SWIFT, and amount. \n- System performs basic mandatory field check and displays real-time guidance messages. \nPurpose: To formally capture the transfer request and maintain traceability from initiation. \nTriggers & Inputs: Client submits form or request via channel interface or assisted process \nby branch staff. \nPersonas & RACI: Client (Requester), Branch Officer (Facilitator), Digital Banking System \n(Recorder). \nData Elements & Validation Rules: Client ID, Source Account, Destination Account, Asset \nType, Amount, Reference Note. \nVariations / Scenarios: Self-transfer, third-party domestic transfer, international SWIFT \ntransfer, scheduled transfer. \nControls / Risks: Form completeness validation, fraud watchlist check, transfer amount \nlimit advisory. \nOutputs / Evidence: Transaction request ticket ID generated and stored in core banking \nsystem. | user_task | Client/Digital Banking System | Human | {'triggers': 'Client submits form or request via channel interface or assisted process by branch staff', 'personas': ['Client (Requester)', 'Branch Officer (Facilitator)', 'Digital Banking System (Recorder)'], 'data_elements': ['Client ID', 'Source Account', 'Destination Account', 'Asset Type', 'Amount', 'Reference Note'], 'controls': ['Form completeness validation', 'fraud watchlist check', 'transfer amount limit advisory'], 'outputs': 'Transaction request ticket ID generated and stored in core banking system'} | compliance_required",
+            "explanation": {
+              "match_id": 5,
+              "reason": "Both are user tasks, but their names suggest different stages: one is about client initiation of a request, while the other involves coordinating with a counterparty and booking the transfer.",
+              "key_similarities": [
+                "user_task",
+                "Client/Counterparty",
+                "Initiates/Coordination"
+              ],
+              "confidence": "low"
+            }
+          },
+          {
+            "match_id": 6,
+            "p1_id": "CATP_PB_001",
+            "p1_step_id": "E_009",
+            "p2_id": "RB_AT_SOP_001",
+            "p2_step_id": "task_006",
+            "score": 0.8312,
+            "p1_text": "Settlement & Reconciliation | • Purpose: Execute settlement and reconcile asset movement with custodian confirmations. • Triggers & Inputs: Triggered on booking completion. • Personas & RACI: Ops Reconciliation Analyst (Responsible), Ops Lead (Accountable), Audit (Consulted), RM (Informed). • Data Elements & Validations: Validate settlement date, quantity vs confirmation, cash receipt confirmation. • Variations / Scenarios: Failed or partial settlement cases flagged and reprocessed. • Controls / Risks & Mitigations: Settlement failure risk mitigated via automated reconciliation tool and manual exception queue. • Outputs / Evidence & System of Record: Reconciliation report stored in operations repository and holdings updated in core banking system. | service_task | Ops Reconciliation Analyst | System | {'triggers_inputs': 'Triggered on booking completion', 'data_elements_validations': 'Validate settlement date, quantity vs confirmation, cash receipt confirmation.', 'controls_risks_mitigations': 'Settlement failure risk mitigated via automated reconciliation tool and manual exception queue.', 'outputs_evidence': 'Reconciliation report stored in operations repository and holdings updated in core banking system.'} | compliance_required",
+            "p2_text": "Clearing and Final Posting | Sub-Steps: \n- External clearing network (RTGS/NEFT/SWIFT) acknowledges receipt. \n- Core banking updates ledger entries from 'Pending' to 'Settled' status. \n- Any failure receives a return code and flags the transaction for retry or investigation. \n- Beneficiary account is credited and client ledger updated with final balance. \nPurpose: To ensure settlement completion and update of ledgers in a synchronized fashion. \nTriggers & Inputs: Successful transmission of settlement instruction to external network. \nPersonas & RACI: Clearing House, Settlement Officer, Core Banking System. \nData Elements & Validation Rules: Settlement reference, success/failure code, final \ntransaction timestamp. \nVariations / Scenarios: Delayed settlement due to network downtime, regulatory hold on \noutward remittance. \nControls / Risks: Clearing acknowledgement validation, rollback control, exception handling \ntriggers. \nOutputs / Evidence: Final settled status recorded in core banking and confirmation signal \ngenerated. | service_task | Clearing House/Core Banking System/Settlement Officer | System | {'triggers': 'Successful transmission of settlement instruction to external network', 'personas': ['Clearing House', 'Settlement Officer', 'Core Banking System'], 'data_elements': ['Settlement reference', 'success/failure code', 'final transaction timestamp'], 'controls': ['Clearing acknowledgement validation', 'rollback control', 'exception handling triggers'], 'outputs': 'Final settled status recorded in core banking and confirmation signal generated'} | compliance_required",
+            "explanation": {
+              "match_id": 6,
+              "reason": "Both are service tasks representing the final financial transaction stages, involving settlement, reconciliation, clearing, and final posting of assets.",
+              "key_similarities": [
+                "service_task",
+                "Settlement/Clearing",
+                "Reconciliation/Posting"
+              ],
+              "confidence": "high"
+            }
+          },
+          {
+            "match_id": 7,
+            "p1_id": "CATP_PB_001",
+            "p1_step_id": "E_012",
+            "p2_id": "RB_AT_SOP_001",
+            "p2_step_id": "task_007",
+            "score": 0.7648,
+            "p1_text": "Post-Transfer Confirmation & Client Notification | • Purpose: Inform client and update records post successful transfer and reconciliation. • Triggers & Inputs: Triggered upon successful reconciliation status. • Personas & RACI: RM (Responsible), Ops Supervisor (Accountable), Client (Informed). • Data Elements & Validations: Ensure notification content accuracy, validate client contact channel. • Variations / Scenarios: Digital vs manual notification; priority clients receive RM confirmation call. • Controls / Risks & Mitigations: Miscommunication risk mitigated via approved communication templates. • Outputs / Evidence & System of Record: Notification log added to CRM with timestamp and acknowledgment record. | user_task | RM | Human | {'triggers_inputs': 'Triggered upon successful reconciliation status', 'data_elements_validations': 'Ensure notification content accuracy, validate client contact channel.', 'controls_risks_mitigations': 'Miscommunication risk mitigated via approved communication templates.', 'outputs_evidence': 'Notification log added to CRM with timestamp and acknowledgment record.'} | compliance_required",
+            "p2_text": "Client Notification and Statement Update | Sub-Steps: \n- System triggers SMS/email/mobile push notification with confirmation ID. \n- Online banking statement reflects the debit and credit posting. \n- For branch-assisted transactions, physical slip or printed confirmation is generated. \n- Notification delivery status logged and retried if bounced. \nPurpose: To inform client and ensure transparency with immediate confirmation. \nTriggers & Inputs: Successful posting in core banking ledger. \nPersonas & RACI: Notification Engine, Client, Branch Officer (if physical confirmation). \nData Elements & Validation Rules: Notification channel metadata, delivery status, \nacknowledgement token. \nVariations / Scenarios: E-statement only, SMS only, SMS+Push+Email multi-channel \nconfirmation. \nControls / Risks: Digital delivery retry logic, SMS gateway monitoring, regulatory disclosure \ntext inclusion. \nOutputs / Evidence: Client confirmation archived and notification log saved for audit. | service_task | Notification Engine/Client/Branch Officer | System | {'triggers': 'Successful posting in core banking ledger', 'personas': ['Notification Engine', 'Client', 'Branch Officer (if physical confirmation)'], 'data_elements': ['Notification channel metadata', 'delivery status', 'acknowledgement token'], 'controls': ['Digital delivery retry logic', 'SMS gateway monitoring', 'regulatory disclosure text inclusion'], 'outputs': 'Client confirmation archived and notification log saved for audit'} | compliance_required",
+            "explanation": {
+              "match_id": 7,
+              "reason": "Both steps involve client notification regarding the transfer, with one being a user task for post-transfer confirmation and the other a service task for automated statement updates.",
+              "key_similarities": [
+                "Client Notification",
+                "Confirmation/Update"
+              ],
+              "confidence": "medium"
+            }
+          },
+          {
+            "match_id": 8,
+            "p1_id": "CATP_PB_001",
+            "p1_step_id": "E_013",
+            "p2_id": "RB_AT_SOP_001",
+            "p2_step_id": "task_008",
+            "score": 0.9371,
+            "p1_text": "Record Archival & Audit Trail Maintenance | • Purpose: Archive full transfer lifecycle documentation and maintain audit-ready trail. • Triggers & Inputs: Triggered after client notification and closure. • Personas & RACI: Audit Controller (Responsible), Ops Head (Accountable), Compliance (Consulted). • Data Elements & Validations: Validate completeness of document bundle, retention policy compliance, hash signature integrity. • Variations / Scenarios: Region-specific retention durations applied (e.g., Switzerland 10 years, UK 7 years, SG 5 years). • Controls / Risks & Mitigations: Record tamper risk mitigated via secure archival and restricted access vault. • Outputs / Evidence & System of Record: Archived reference ID generated and linked to audit repository. | audit_step | Audit Controller | AuditCheckpoint | {'triggers_inputs': 'Triggered after client notification and closure', 'data_elements_validations': 'Validate completeness of document bundle, retention policy compliance, hash signature integrity.', 'controls_risks_mitigations': 'Record tamper risk mitigated via secure archival and restricted access vault.', 'outputs_evidence': 'Archived reference ID generated and linked to audit repository.'} | compliance_required",
+            "p2_text": "Audit Trail Capture & Archival for Regulatory Review | Sub-Steps: \n- System consolidates logs from initiation, authentication, approvals, and settlement layers. \n- Audit archive stored in immutable storage (WORM policy for 7–10 years as per \nregulation). \n- Compliance reports generated for regulator submission if monthly/quarterly filing is \nrequired. \n- In case of high-value transfer, case entry created in AML case management system. \nPurpose: To maintain regulatory-grade traceability and enable investigation when required. \nTriggers & Inputs: Completion of transaction or regulator inquiry trigger. \nPersonas & RACI: Audit Office, Compliance Review Officer, System Archival Bot. \nData Elements & Validation Rules: Audit log hash, sanction screen outputs, approval \nworkflow trace, KYC reference. \nVariations / Scenarios: Enhanced archive tagging for PEP clients, automatic extraction for \nSTR filing under AML law. \nControls / Risks: Immutable log storage policy, encryption of sensitive fields, compliance \naudit certification. \nOutputs / Evidence: Immutable archive reference and compliance tag stored with regulator \naudit readiness flag. | audit_step | Audit Office/Compliance Review Officer/System Archival Bot | AuditCheckpoint | {'triggers': 'Completion of transaction or regulator inquiry trigger', 'personas': ['Audit Office', 'Compliance Review Officer', 'System Archival Bot'], 'data_elements': ['Audit log hash', 'sanction screen outputs', 'approval workflow trace', 'KYC reference'], 'controls': ['Immutable log storage policy', 'encryption of sensitive fields', 'compliance audit certification'], 'outputs': 'Immutable archive reference and compliance tag stored with regulator audit readiness flag', 'archive_policy': 'WORM policy for 7–10 years as per regulation'} | compliance_required",
+            "explanation": {
+              "match_id": 8,
+              "reason": "Both are audit steps focused on maintaining and archiving audit trails for regulatory review and record-keeping purposes.",
+              "key_similarities": [
+                "audit_step",
+                "Audit Trail",
+                "Archival"
+              ],
+              "confidence": "high"
+            }
+          }
+        ],
+        "dissimilarity_entities": [
+          {
+            "match_id": 4,
+            "p1_id": "CATP_PB_001",
+            "p1_step_id": "E_004",
+            "p2_id": "RB_AT_SOP_001",
+            "p2_step_id": "gateway_001",
+            "score": 0.4596,
+            "p1_text": "Instruction Complete and Eligible? | Variations / Scenarios: Missing information returned to RM; locked assets due to corporate events flagged and held. | exclusive_gateway | {}",
+            "p2_text": "High-Risk Pattern Detected? | For high-risk patterns, transaction is tagged for manual review before execution. | exclusive_gateway | Fraud Monitoring Officer | System | {} | compliance_required"
+          },
+          {
+            "match_id": 4,
+            "p1_id": "CATP_PB_001",
+            "p1_step_id": "E_005",
+            "p2_id": "RB_AT_SOP_001",
+            "p2_step_id": "task_002a",
+            "score": 0.49,
+            "p1_text": "Return to RM for Clarification / Handle Locked Assets | Missing information returned to RM; locked assets due to corporate events flagged and held. | task | Ops Intake Analyst / RM | Human | {} | compliance_required",
+            "p2_text": "Manual Fraud Review | For high-risk patterns, transaction is tagged for manual review before execution. | user_task | Fraud Monitoring Officer | Human | {} | compliance_required"
+          },
+          {
+            "match_id": 5,
+            "p1_id": "CATP_PB_001",
+            "p1_step_id": "E_007",
+            "p2_id": "RB_AT_SOP_001",
+            "p2_step_id": "task_003",
+            "score": 0.6942,
+            "p1_text": "Asset Valuation & Transfer Feasibility Assessment | • Purpose: Confirm asset availability and feasibility of transfer based on holdings and settlement cycles. • Triggers & Inputs: Triggered upon regulatory clearance. • Personas & RACI: Ops Specialist (Responsible), Ops Manager (Accountable), RM (Consulted), Client (Informed). • Data Elements & Validations: Verify holding quantity, real-time price feed, settlement cycle (T+1/T+2), liquidity status. • Variations / Scenarios: Partial holding requests adjusted; illiquid assets deferred pending liquidity window. • Controls / Risks & Mitigations: Valuation risk mitigated via real-time pricing engine and dual verification. • Outputs / Evidence & System of Record: Feasibility confirmation recorded in operations dashboard. | user_task | Ops Specialist | Human | {'triggers_inputs': 'Triggered upon regulatory clearance', 'data_elements_validations': 'Verify holding quantity, real-time price feed, settlement cycle (T+1/T+2), liquidity status.', 'controls_risks_mitigations': 'Valuation risk mitigated via real-time pricing engine and dual verification.', 'outputs_evidence': 'Feasibility confirmation recorded in operations dashboard'} | compliance_required",
+            "p2_text": "Transfer Request Validation & Compliance Screening | Sub-Steps: \n- System checks account balance or available securities against transfer amount. \n- Regulatory engine checks AML/CFT sanction lists for beneficiary details. \n- If beneficiary is international, tax and CRS rules are triggered for additional declarations. \n- For in-branch processing, RM verifies physical or digital signature and records it. \nPurpose: To ensure compliance with regulatory and operational validation standards. \nTriggers & Inputs: Successful authentication with system forwarding to compliance \nscreening layer. \nPersonas & RACI: Core Banking Validation Engine, Compliance Officer, RM (for manual \noverride cases). \nData Elements & Validation Rules: Sanction list match status, balance check status, KYC \nvalidity, CRS declaration status. \nVariations / Scenarios: Domestic small-amount transfer with auto-approval, high-risk \nbeneficiary triggering compliance review. \nControls / Risks: Mandatory compliance engine approval, AML watchlist cross-checking, \nexception case logging. \nOutputs / Evidence: Validation decision status recorded with rationale and approval logs. | service_task | Core Banking Validation Engine/Compliance Officer | System | {'triggers': 'Successful authentication with system forwarding to compliance screening layer', 'personas': ['Core Banking Validation Engine', 'Compliance Officer', 'RM (for manual override cases)'], 'data_elements': ['Sanction list match status', 'balance check status', 'KYC validity', 'CRS declaration status'], 'controls': ['Mandatory compliance engine approval', 'AML watchlist cross-checking', 'exception case logging'], 'outputs': 'Validation decision status recorded with rationale and approval logs'} | compliance_required"
+          },
+          {
+            "match_id": 7,
+            "p1_id": "CATP_PB_001",
+            "p1_step_id": "E_010",
+            "p2_id": "RB_AT_SOP_001",
+            "p2_step_id": "gateway_003",
+            "score": 0.567,
+            "p1_text": "Settlement Successful? | Variations / Scenarios: Failed or partial settlement cases flagged and reprocessed. | exclusive_gateway | {}",
+            "p2_text": "Clearing Successful? | Any failure receives a return code and flags the transaction for retry or investigation. | exclusive_gateway | Core Banking System | System | {} | compliance_required"
+          },
+          {
+            "match_id": 7,
+            "p1_id": "CATP_PB_001",
+            "p1_step_id": "E_011",
+            "p2_id": "RB_AT_SOP_001",
+            "p2_step_id": "task_006a",
+            "score": 0.6882,
+            "p1_text": "Reprocess Settlement | Failed or partial settlement cases flagged and reprocessed. | task | Ops Reconciliation Analyst | Human | {} | compliance_required",
+            "p2_text": "Handle Clearing Failure/Investigation | Any failure receives a return code and flags the transaction for retry or investigation. | user_task | Settlement Officer | Human | {} | compliance_required"
+          },
+          {
+            "match_id": 9,
+            "p1_id": "CATP_PB_001",
+            "p1_step_id": "E_014",
+            "p2_id": "RB_AT_SOP_001",
+            "p2_step_id": "end_001",
+            "score": 0.5066,
+            "p1_text": "Asset Transfer Completed and Archived | All assets successfully transferred and records archived. | end_event | {} | no_compliance",
+            "p2_text": "Process Complete | Process Complete | end_event | System | System | {} | no_compliance"
+          }
+        ],
+        "similar_edges": [
+          {
+            "p1_edge": {
+              "from": "E_012",
+              "to": "E_013",
+              "flow_type": "sequence",
+              "condition_label": ""
+            },
+            "p2_edge": {
+              "from": "task_007",
+              "to": "task_008",
+              "flow_type": "sequence",
+              "condition_label": ""
+            },
+            "similarity": 1
+          }
+        ],
+        "odd_entities": {
+          "p1_odd_entities": [
+            {
+              "entity_id": "E_004",
+              "text": "Instruction Complete and Eligible? | Variations / Scenarios: Missing information returned to RM; locked assets due to corporate events flagged and held. | exclusive_gateway | {}",
+              "max_similarity": 0.5467,
+              "best_match_with": {
+                "id": "gateway_003",
+                "text": "Clearing Successful? | Any failure receives a return code and flags the transaction for retry or investigation. | exclusive_gateway | Core Banking System | System | {} | compliance_required",
+                "score": 0.5467
+              },
+              "top3_avg_similarity": 0.4803,
+              "matches_above_threshold": 1,
+              "reason": "No strong matches in P2 - likely unique to P1"
+            },
+            {
+              "entity_id": "E_010",
+              "text": "Settlement Successful? | Variations / Scenarios: Failed or partial settlement cases flagged and reprocessed. | exclusive_gateway | {}",
+              "max_similarity": 0.567,
+              "best_match_with": {
+                "id": "gateway_003",
+                "text": "Clearing Successful? | Any failure receives a return code and flags the transaction for retry or investigation. | exclusive_gateway | Core Banking System | System | {} | compliance_required",
+                "score": 0.567
+              },
+              "top3_avg_similarity": 0.4999,
+              "matches_above_threshold": 1,
+              "reason": "No strong matches in P2 - likely unique to P1"
+            }
+          ],
+          "p2_odd_entities": [
+            {
+              "entity_id": "end_001",
+              "text": "Process Complete | Process Complete | end_event | System | System | {} | no_compliance",
+              "max_similarity": 0.5066,
+              "best_match_with": {
+                "id": "E_014",
+                "text": "Asset Transfer Completed and Archived | All assets successfully transferred and records archived. | end_event | {} | no_compliance",
+                "score": 0.5066
+              },
+              "top3_avg_similarity": 0.4907,
+              "matches_above_threshold": 1,
+              "reason": "No strong matches in P1 - likely unique to P2"
+            }
+          ],
+          "summary": {
+            "p1_total": 14,
+            "p1_odd_count": 2,
+            "p1_odd_percentage": 14.29,
+            "p2_total": 24,
+            "p2_odd_count": 1,
+            "p2_odd_percentage": 4.17
+          }
+        },
+        "thresholds": {
+          "similarity_threshold": 0.7,
+          "dissimilarity_threshold": 0.5
+        },
+        "overall_similarity": 0.9066,
+        "outlier_commentary": {
+          "p1_outliers": [
+            {
+              "entity_id": "E_004",
+              "uniqueness_reason": "This is an exclusive gateway, a decision point, specifically checking if the 'Instruction Complete and Eligible?', which is crucial for determining the process flow path.",
+              "potential_impact": "high"
+            },
+            {
+              "entity_id": "E_010",
+              "uniqueness_reason": "This is another exclusive gateway, a critical decision point, focused on whether 'Settlement Successful?', indicating a key success/failure branch in the process.",
+              "potential_impact": "high"
+            }
+          ],
+          "p2_outliers": [
+            {
+              "entity_id": "end_001",
+              "uniqueness_reason": "This is a generic end event named 'Process Complete', signifying the overall termination of the process without a specific functional description.",
+              "potential_impact": "low"
+            }
+          ],
+          "outlier_summary": "Process A's outliers are critical exclusive gateways that represent explicit decision points for instruction eligibility and settlement success, indicating key control and divergence points. Process B's outlier is a generic end event, suggesting a less detailed or explicitly matched termination point compared to Process A's flow."
+        },
+        "overall_summary": {
+          "executive_summary": "Process A, 'Client Asset Transfer Processing,' and Process B, 'Retail Banking Asset Transfer,' exhibit a high overall alignment (0.9066), particularly in their fundamental flow structure, yet reveal significant differences in operational execution and control. Process B is notably more complex and automated, featuring nearly double the entities (24 vs 14) and flows (35 vs 16), driven by extensive use of service tasks (5 vs 1) and risk controls (9 vs 1). This is further underscored by Process B's nine explicit compliance check flows, indicating a deeply embedded and automated compliance framework, contrasting with Process A's more human-centric compliance steps. Organizationally, Process B leverages a broader array of specialized system-driven lanes like 'Authentication Engine' and 'Settlement Engine,' alongside human roles, while Process A relies more heavily on traditional roles such as 'RM' and 'Ops Intake Analyst.' Semantically, Process B emphasizes automated validation, fraud screening, and maker-checker approvals, reflecting a retail banking context with higher transaction volumes and automated risk mitigation. Process A, while covering similar ground, appears to have more manual checks and coordination, typical of a more bespoke client-centric process. The outliers further highlight this: Process A's specific decision gateways for 'Instruction Complete' and 'Settlement Successful' point to critical manual review points, whereas Process B's generic 'Process Complete' end event suggests a more automated, less conditional termination.",
+          "alignment_level": "high",
+          "structural_differences": [
+            "Process B has significantly more entities (24 vs 14) and flows (35 vs 16), indicating higher granularity and complexity.",
+            "Process B utilizes more service_task (5 vs 1) and risk_control (9 vs 1) entities, suggesting greater automation and embedded risk management.",
+            "Process B explicitly includes 9 compliance_check_flow instances, a flow type absent in Process A."
+          ],
+          "organizational_differences": [
+            "Process B's lane distribution is more diverse and specialized, including system-specific lanes like 'Authentication Engine/Fraud Monitoring Officer' and 'Settlement Engine/Core Banking System'.",
+            "Process A's lanes are more traditional, focusing on human roles such as 'RM', 'Ops Intake Analyst', and 'Settlement Specialist'.",
+            "Process B has a dedicated 'Compliance' lane with 9 entities, indicating a more pervasive and distributed compliance responsibility."
+          ],
+          "compliance_differences": [
+            "Process B has significantly more compliance entities (22 vs 10) and explicitly uses compliance_check_flows, indicating a more robust, automated, and integrated compliance framework.",
+            "Process A's compliance is primarily handled by a 'Compliance Officer' and integrated into user_task descriptions, suggesting a more manual or oversight-based approach.",
+            "Semantic analysis of original_text shows Process B's 'MAS AML 626 Due Diligence' and 'Regulatory engine checks AML/CFT sanction lists' are more specific and automated than Process A's 'KYC/AML & Regulatory Compliance Confirmation'."
+          ],
+          "semantic_analysis": [
+            "Process A's original_text often describes manual checks, coordination, and human roles (e.g., 'RM (Responsible)', 'Ops Intake Analyst (Responsible)').",
+            "Process B's original_text frequently mentions 'System triggers', 'Fraud engine analyzes', 'Regulatory engine checks', and 'Core system generates', indicating a higher degree of automation and system-driven processes.",
+            "The matched steps show a general alignment in purpose, but Process B's descriptions often detail sub-steps and system interactions, reflecting a more mature and automated process, e.g., 'Client Instruction Receipt' (user_task in A) vs. 'Identity Authentication and Fraud Screening' (service_task in B)."
+          ],
+          "key_findings": [
+            "Process B is significantly more automated and granular, particularly in its validation, fraud screening, and settlement stages.",
+            "Process B has a more pervasive and system-integrated compliance framework, evidenced by more compliance entities and dedicated flow types.",
+            "Process A relies more on human intervention and coordination across traditional banking roles.",
+            "The outlier gateways in Process A highlight critical manual decision points that are either automated or less explicitly modeled as gateways in Process B."
+          ],
+          "recommendations": [
+            "Process A could explore opportunities to automate initial validation, identity authentication, and fraud screening steps, similar to Process B's service_task implementations.",
+            "Process A should consider integrating more explicit compliance checks and potentially dedicated compliance_check_flows to enhance regulatory adherence and auditability.",
+            "Process B could analyze the specific decision points in Process A (e.g., 'Instruction Complete and Eligible?') to ensure its automated flows adequately handle exceptions and rejections without losing critical oversight."
+          ],
+          "business_impact": "Process B's higher automation and integrated compliance likely lead to faster processing times, reduced operational costs, and enhanced risk mitigation, particularly crucial for high-volume retail banking. Process A, with its more manual and human-centric approach, might offer greater flexibility for complex or bespoke client instructions but could be prone to slower processing, higher error rates, and increased operational overhead. The differences in organizational structure imply Process B requires significant IT infrastructure and specialized system-focused roles, while Process A relies more on the expertise and coordination of its human workforce."
+        },
+        "process_statistics": {
+          "process_a": {
+            "total_entities": 14,
+            "total_flows": 16,
+            "entity_type_distribution": {
+              "start_event": 1,
+              "user_task": 5,
+              "exclusive_gateway": 2,
+              "task": 2,
+              "risk_control": 1,
+              "service_task": 1,
+              "audit_step": 1,
+              "end_event": 1
+            },
+            "lane_distribution": {
+              "Client": 1,
+              "RM": 2,
+              "Ops Intake Analyst": 1,
+              "unassigned": 3,
+              "Ops Intake Analyst / RM": 1,
+              "Compliance Officer": 1,
+              "Ops Specialist": 1,
+              "Settlement Specialist": 1,
+              "Ops Reconciliation Analyst": 2,
+              "Audit Controller": 1
+            },
+            "compliance_entities": 10,
+            "flow_type_distribution": {
+              "sequence": 9,
+              "conditional": 5,
+              "exception_path": 2
+            },
+            "process_name": "Client Asset Transfer Processing",
+            "process_description": ""
+          },
+          "process_b": {
+            "total_entities": 24,
+            "total_flows": 35,
+            "entity_type_distribution": {
+              "start_event": 1,
+              "user_task": 4,
+              "service_task": 5,
+              "exclusive_gateway": 3,
+              "audit_step": 1,
+              "end_event": 1,
+              "risk_control": 9
+            },
+            "lane_distribution": {
+              "Client": 1,
+              "Client/Digital Banking System": 1,
+              "Authentication Engine/Fraud Monitoring Officer": 1,
+              "Fraud Monitoring Officer": 2,
+              "Core Banking Validation Engine/Compliance Officer": 1,
+              "System": 2,
+              "Back-office Maker/Compliance Checker/Operations Supervisor": 1,
+              "Settlement Engine/Core Banking System/Clearing House Integration Module": 1,
+              "Clearing House/Core Banking System/Settlement Officer": 1,
+              "Core Banking System": 1,
+              "Settlement Officer": 1,
+              "Notification Engine/Client/Branch Officer": 1,
+              "Audit Office/Compliance Review Officer/System Archival Bot": 1,
+              "Compliance": 9
+            },
+            "compliance_entities": 22,
+            "flow_type_distribution": {
+              "sequence": 20,
+              "conditional": 5,
+              "exception_path": 1,
+              "compliance_check_flow": 9
+            },
+            "process_name": "Retail Banking Asset Transfer",
+            "process_description": ""
+          }
+        }
+      }
+    },
+    "CommonSubprocessFlows": {
+      "status": "success",
+      "result": {
+        "subgraphs": [
+          {
+            "score": 0.851,
+            "size": {
+              "nodes_a": 2,
+              "nodes_b": 2,
+              "edges": 1
+            },
+            "a_nodes": [
+              "E_012",
+              "E_013"
+            ],
+            "b_nodes": [
+              "task_007",
+              "task_008"
+            ],
+            "a_edges": [
+              {
+                "from": "E_012",
+                "to": "E_013"
+              }
+            ],
+            "b_edges": [
+              {
+                "from": "task_007",
+                "to": "task_008"
+              }
+            ],
+            "mapping_subset": [
+              {
+                "match_id": 7,
+                "p1_id": "CATP_PB_001",
+                "p1_step_id": "E_012",
+                "p2_id": "RB_AT_SOP_001",
+                "p2_step_id": "task_007",
+                "score": 0.7648,
+                "explanation": {
+                  "match_id": 7,
+                  "reason": "Both steps involve notifying the client about the transfer. Process A is a user task for post-transfer confirmation and client notification, while Process B is a service task focused on client notification and statement updates.",
+                  "key_similarities": [
+                    "Client Notification",
+                    "Confirmation/Update"
+                  ],
+                  "confidence": "medium"
+                }
+              },
+              {
+                "match_id": 8,
+                "p1_id": "CATP_PB_001",
+                "p1_step_id": "E_013",
+                "p2_id": "RB_AT_SOP_001",
+                "p2_step_id": "task_008",
+                "score": 0.9371,
+                "explanation": {
+                  "match_id": 8,
+                  "reason": "Both are audit steps that focus on the archival and maintenance of audit trails. Process B specifically mentions capture and archival for regulatory review.",
+                  "key_similarities": [
+                    "audit_step",
+                    "Audit Trail",
+                    "Archival"
+                  ],
+                  "confidence": "high"
+                }
+              }
+            ],
+            "structure_summary": {
+              "shape_signature": "linear_path",
+              "gateway_types_present": [],
+              "type_counts": {
+                "audit_step": 1,
+                "user_task": 1
+              },
+              "lanes": [
+                "Audit Controller",
+                "RM"
+              ],
+              "risk_counts": {
+                "High": 1,
+                "Low": 1
+              },
+              "flow_type_counts": {
+                "sequence": 1
+              }
+            },
+            "regulatory_coverage": {
+              "tags_a": [],
+              "tags_b": [
+                "AML"
+              ],
+              "exception_flows_a": 0,
+              "exception_flows_b": 0
+            }
+          }
+        ],
+        "overall_commentary": {
+          "overall_summary": "The identified common subprocess flow between Client Asset Transfer Processing and Retail Banking Asset Transfer represents the critical post-transfer finalization and compliance steps. Specifically, it involves the sequential execution of client notification, such as 'Post-Transfer Confirmation & Client Notification' (Process A) and 'Client Notification and Statement Update' (Process B), immediately followed by robust record archival and audit trail maintenance, exemplified by 'Record Archival & Audit Trail Maintenance' (Process A) and 'Audit Trail Capture & Archival for Regulatory Review' (Process B). All entities in this shared flow are marked as compliance-heavy, highlighting their regulatory importance, even though the specific organizational roles and automation levels differ between the two processes.",
+          "dominant_patterns": [
+            "Sequential post-transfer finalization, where client notification/confirmation directly precedes audit trail capture and record archival. This is seen in 'Post-Transfer Confirmation & Client Notification' (E_012) followed by 'Record Archival & Audit Trail Maintenance' (E_013) in Process A, and 'Client Notification and Statement Update' (task_007) followed by 'Audit Trail Capture & Archival for Regulatory Review' (task_008) in Process B.",
+            "The shared flow consistently consists of a client communication task (user_task/service_task) immediately followed by an audit and archival step (audit_step) for regulatory record-keeping."
+          ],
+          "lane_patterns": [
+            "For client notification, Process A involves the 'RM' (Relationship Manager), while Process B utilizes a more automated 'Notification Engine/Client/Branch Officer' for client communication.",
+            "For audit and archival, Process A assigns this to an 'Audit Controller', whereas Process B involves a broader 'Audit Office/Compliance Review Officer/System Archival Bot', indicating a blend of human oversight and system automation."
+          ],
+          "compliance_patterns": "The entire common flow is compliance-heavy, with all four matched entities explicitly marked as 'compliance: true'. This signifies that both the client notification steps ('Post-Transfer Confirmation & Client Notification' / 'Client Notification and Statement Update') and the record archival steps ('Record Archival & Audit Trail Maintenance' / 'Audit Trail Capture & Archival for Regulatory Review') are critical for meeting regulatory obligations. The commonality underscores the universal requirement for transparent client communication and immutable record-keeping for audit and regulatory review in asset transfer processes.",
+          "shared_business_functions": [
+            "Final client notification and statement update post-transfer, confirming the successful completion of the asset transfer.",
+            "Comprehensive record archival and audit trail maintenance for regulatory compliance and future review."
+          ],
+          "overall_confidence": "high"
+        },
+        "common_flow_details": [
+          {
+            "subgraph_id": 1,
+            "score": 0.851,
+            "size": {
+              "nodes_a": 2,
+              "nodes_b": 2,
+              "edges": 1
+            },
+            "entities": [
+              {
+                "match_score": 0.7648,
+                "process_a": {
+                  "id": "E_012",
+                  "type": "user_task",
+                  "name": "Post-Transfer Confirmation & Client Notification",
+                  "lane": "RM",
+                  "original_text": "• Purpose: Inform client and update records post successful transfer and reconciliation. • Triggers & Inputs: Triggered upon successful reconciliation",
+                  "compliance": true
+                },
+                "process_b": {
+                  "id": "task_007",
+                  "type": "service_task",
+                  "name": "Client Notification and Statement Update",
+                  "lane": "Notification Engine/Client/Branch Officer",
+                  "original_text": "Sub-Steps: \n- System triggers SMS/email/mobile push notification with confirmation ID. \n- Online banking statement reflects the debit and credit posti",
+                  "compliance": true
+                }
+              },
+              {
+                "match_score": 0.9371,
+                "process_a": {
+                  "id": "E_013",
+                  "type": "audit_step",
+                  "name": "Record Archival & Audit Trail Maintenance",
+                  "lane": "Audit Controller",
+                  "original_text": "• Purpose: Archive full transfer lifecycle documentation and maintain audit-ready trail. • Triggers & Inputs: Triggered after client notification and ",
+                  "compliance": true
+                },
+                "process_b": {
+                  "id": "task_008",
+                  "type": "audit_step",
+                  "name": "Audit Trail Capture & Archival for Regulatory Review",
+                  "lane": "Audit Office/Compliance Review Officer/System Archival Bot",
+                  "original_text": "Sub-Steps: \n- System consolidates logs from initiation, authentication, approvals, and settlement layers. \n- Audit archive stored in immutable storage",
+                  "compliance": true
+                }
+              }
+            ],
+            "flows_a": [
+              {
+                "from": "E_012",
+                "to": "E_013"
+              }
+            ],
+            "flows_b": [
+              {
+                "from": "task_007",
+                "to": "task_008"
+              }
+            ]
+          }
+        ],
+        "process_statistics": {
+          "process_a": {
+            "total_entities": 14,
+            "total_flows": 16,
+            "entity_type_distribution": {
+              "start_event": 1,
+              "user_task": 5,
+              "exclusive_gateway": 2,
+              "task": 2,
+              "risk_control": 1,
+              "service_task": 1,
+              "audit_step": 1,
+              "end_event": 1
+            },
+            "lane_distribution": {
+              "Client": 1,
+              "RM": 2,
+              "Ops Intake Analyst": 1,
+              "unassigned": 3,
+              "Ops Intake Analyst / RM": 1,
+              "Compliance Officer": 1,
+              "Ops Specialist": 1,
+              "Settlement Specialist": 1,
+              "Ops Reconciliation Analyst": 2,
+              "Audit Controller": 1
+            },
+            "compliance_entities": 10,
+            "flow_type_distribution": {
+              "sequence": 9,
+              "conditional": 5,
+              "exception_path": 2
+            },
+            "process_name": "Client Asset Transfer Processing",
+            "process_description": ""
+          },
+          "process_b": {
+            "total_entities": 24,
+            "total_flows": 35,
+            "entity_type_distribution": {
+              "start_event": 1,
+              "user_task": 4,
+              "service_task": 5,
+              "exclusive_gateway": 3,
+              "audit_step": 1,
+              "end_event": 1,
+              "risk_control": 9
+            },
+            "lane_distribution": {
+              "Client": 1,
+              "Client/Digital Banking System": 1,
+              "Authentication Engine/Fraud Monitoring Officer": 1,
+              "Fraud Monitoring Officer": 2,
+              "Core Banking Validation Engine/Compliance Officer": 1,
+              "System": 2,
+              "Back-office Maker/Compliance Checker/Operations Supervisor": 1,
+              "Settlement Engine/Core Banking System/Clearing House Integration Module": 1,
+              "Clearing House/Core Banking System/Settlement Officer": 1,
+              "Core Banking System": 1,
+              "Settlement Officer": 1,
+              "Notification Engine/Client/Branch Officer": 1,
+              "Audit Office/Compliance Review Officer/System Archival Bot": 1,
+              "Compliance": 9
+            },
+            "compliance_entities": 22,
+            "flow_type_distribution": {
+              "sequence": 20,
+              "conditional": 5,
+              "exception_path": 1,
+              "compliance_check_flow": 9
+            },
+            "process_name": "Retail Banking Asset Transfer",
+            "process_description": ""
+          }
+        }
+      }
+    }
+  }
+}

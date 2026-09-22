@@ -1,0 +1,335 @@
+{
+  "process_id": "PATP-001",
+  "process_name": "Client Asset Transfer Processing",
+  "industry_domain": "Wealth Management",
+  "region": "Global (Switzerland, UK, Singapore overlays)",
+  "regulatory_reference": [
+    "FINMA",
+    "FCA",
+    "MAS",
+    "SWIFT",
+    "Basel (implied by T+ settlement and risk controls)"
+  ],
+  "source": {
+    "document_name": "Standard Operating Procedure (SOP): Client Asset Transfer Processing",
+    "document_type": "SOP",
+    "language": "English",
+    "version": "1.0"
+  },
+  "entities": [
+    {
+      "id": "start_transfer_request",
+      "type": "start_event",
+      "name": "Client Transfer Instruction Initiated",
+      "original_text": "Triggered when the client submits a transfer instruction via RM, digital portal, secure email, or signed form.",
+      "sequence": 1
+    },
+    {
+      "id": "client_instruction_receipt",
+      "type": "user_task",
+      "name": "Client Instruction Receipt",
+      "lane": "Relationship Manager",
+      "role_type": "Human",
+      "risk_rating": "Medium",
+      "requires_compliance_log": true,
+      "original_text": "Step 1: Client Instruction Receipt. Purpose: Capture and log the client’s request to transfer securities or cash assets. Controls / Risks & Mitigations: Fraud risk mitigated by channel authentication; misinterpretation risk mitigated by standardized templates and dual confirmation.",
+      "sequence": 2
+    },
+    {
+      "id": "instruction_eligibility_completeness_check",
+      "type": "user_task",
+      "name": "Instruction Eligibility & Completeness Check",
+      "lane": "Operations Intake Analyst",
+      "role_type": "Human",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "original_text": "Step 2: Instruction Eligibility & Completeness Check. Purpose: Validate completeness and eligibility before progressing. Includes sanction screening trigger.",
+      "regulatory_tag": "AML",
+      "sequence": 3
+    },
+    {
+      "id": "instruction_check_decision",
+      "type": "exclusive_gateway",
+      "name": "Instruction Valid?",
+      "original_text": "Variations / Scenarios: Missing information returned to RM; locked assets due to corporate events flagged and held.",
+      "sequence": 4
+    },
+    {
+      "id": "return_instruction_to_rm",
+      "type": "user_task",
+      "name": "Return Instruction to RM for Correction",
+      "lane": "Operations Intake Analyst",
+      "role_type": "Human",
+      "risk_rating": "Low",
+      "requires_compliance_log": true,
+      "original_text": "Missing information returned to RM; exception case logged when returned.",
+      "sequence": 5
+    },
+    {
+      "id": "kyc_aml_regulatory_confirmation",
+      "type": "risk_control",
+      "name": "KYC/AML & Regulatory Compliance Confirmation",
+      "lane": "Compliance Officer",
+      "role_type": "RegulatoryControl",
+      "risk_rating": "Critical",
+      "requires_compliance_log": true,
+      "original_text": "Step 3: KYC/AML & Regulatory Compliance Confirmation. Purpose: Ensure no regulatory violations or AML risks exist for the transfer. Controls / Risks & Mitigations: AML breach risk mitigated with automated checks; approvals recorded.",
+      "regulatory_tag": "KYC/AML",
+      "sequence": 6
+    },
+    {
+      "id": "compliance_review_decision",
+      "type": "exclusive_gateway",
+      "name": "Compliance Review Outcome",
+      "original_text": "Variations / Scenarios: High-risk or cross-border cases require enhanced review and compliance escalation.",
+      "sequence": 7
+    },
+    {
+      "id": "enhanced_compliance_review_escalation",
+      "type": "manual_check",
+      "name": "Enhanced Compliance Review & Escalation",
+      "lane": "Compliance Officer, Operations Lead",
+      "role_type": "Human",
+      "risk_rating": "Critical",
+      "requires_compliance_log": true,
+      "original_text": "High-risk or cross-border cases require enhanced review and compliance escalation.",
+      "regulatory_tag": "KYC/AML",
+      "sequence": 8
+    },
+    {
+      "id": "asset_valuation_feasibility_assessment",
+      "type": "user_task",
+      "name": "Asset Valuation & Transfer Feasibility Assessment",
+      "lane": "Operations Specialist",
+      "role_type": "Human",
+      "risk_rating": "Medium",
+      "requires_compliance_log": false,
+      "original_text": "Step 4: Asset Valuation & Transfer Feasibility Assessment. Purpose: Confirm asset availability and feasibility of transfer based on holdings and settlement cycles. Controls / Risks & Mitigations: Valuation risk mitigated via real-time pricing engine and dual verification.",
+      "sequence": 9
+    },
+    {
+      "id": "asset_feasibility_decision",
+      "type": "exclusive_gateway",
+      "name": "Asset Transfer Feasible?",
+      "original_text": "Variations / Scenarios: Partial holding requests adjusted; illiquid assets deferred pending liquidity window.",
+      "sequence": 10
+    },
+    {
+      "id": "defer_illiquid_assets",
+      "type": "user_task",
+      "name": "Defer Illiquid Assets Transfer",
+      "lane": "Operations Specialist",
+      "role_type": "Human",
+      "risk_rating": "Low",
+      "requires_compliance_log": false,
+      "original_text": "Illiquid assets deferred pending liquidity window.",
+      "sequence": 11
+    },
+    {
+      "id": "counterparty_coordination_transfer_booking",
+      "type": "service_task",
+      "name": "Counterparty Coordination & Transfer Booking",
+      "lane": "Settlement Specialist",
+      "role_type": "System",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "original_text": "Step 5: Counterparty Coordination & Transfer Booking. Purpose: Coordinate with receiving custodian and book transfer in system. Controls / Risks & Mitigations: Booking errors mitigated via SWIFT template validation and maker-checker controls.",
+      "regulatory_tag": "SWIFT",
+      "sequence": 12
+    },
+    {
+      "id": "settlement_reconciliation",
+      "type": "service_task",
+      "name": "Settlement & Reconciliation",
+      "lane": "Operations Reconciliation Analyst",
+      "role_type": "System",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "original_text": "Step 6: Settlement & Reconciliation. Purpose: Execute settlement and reconcile asset movement with custodian confirmations. Controls / Risks & Mitigations: Settlement failure risk mitigated via automated reconciliation tool and manual exception queue.",
+      "sequence": 13
+    },
+    {
+      "id": "settlement_status_decision",
+      "type": "exclusive_gateway",
+      "name": "Settlement Successful?",
+      "original_text": "Variations / Scenarios: Failed or partial settlement cases flagged and reprocessed.",
+      "sequence": 14
+    },
+    {
+      "id": "reprocess_settlement",
+      "type": "user_task",
+      "name": "Reprocess Failed/Partial Settlement",
+      "lane": "Operations Reconciliation Analyst",
+      "role_type": "Human",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "original_text": "Failed or partial settlement cases flagged and reprocessed.",
+      "sequence": 15
+    },
+    {
+      "id": "post_transfer_confirmation_client_notification",
+      "type": "user_task",
+      "name": "Post-Transfer Confirmation & Client Notification",
+      "lane": "Relationship Manager",
+      "role_type": "Human",
+      "risk_rating": "Low",
+      "requires_compliance_log": true,
+      "original_text": "Step 7: Post-Transfer Confirmation & Client Notification. Purpose: Inform client and update records post successful transfer and reconciliation. Controls / Risks & Mitigations: Miscommunication risk mitigated via approved communication templates.",
+      "sequence": 16
+    },
+    {
+      "id": "record_archival_audit_trail_maintenance",
+      "type": "audit_step",
+      "name": "Record Archival & Audit Trail Maintenance",
+      "lane": "Audit Controller",
+      "role_type": "AuditCheckpoint",
+      "risk_rating": "Critical",
+      "requires_compliance_log": true,
+      "original_text": "Step 8: Record Archival & Audit Trail Maintenance. Purpose: Archive full transfer lifecycle documentation and maintain audit-ready trail. Controls / Risks & Mitigations: Record tamper risk mitigated via secure archival and restricted access vault.",
+      "region_variance": "Switzerland 10 years, UK 7 years, SG 5 years",
+      "sequence": 17
+    },
+    {
+      "id": "end_process_successful",
+      "type": "end_event",
+      "name": "Asset Transfer Processed Successfully",
+      "sequence": 18
+    },
+    {
+      "id": "end_event_instruction_rejected",
+      "type": "end_event",
+      "name": "Instruction Rejected",
+      "sequence": 19
+    },
+    {
+      "id": "end_event_asset_deferred",
+      "type": "end_event",
+      "name": "Asset Transfer Deferred",
+      "sequence": 20
+    }
+  ],
+  "flows": [
+    {
+      "from": "start_transfer_request",
+      "to": "client_instruction_receipt",
+      "flow_type": "sequence"
+    },
+    {
+      "from": "client_instruction_receipt",
+      "to": "instruction_eligibility_completeness_check",
+      "flow_type": "sequence"
+    },
+    {
+      "from": "instruction_eligibility_completeness_check",
+      "to": "instruction_check_decision",
+      "flow_type": "sequence"
+    },
+    {
+      "from": "instruction_check_decision",
+      "to": "return_instruction_to_rm",
+      "flow_type": "exception_path",
+      "condition_label": "Missing/Incomplete or Ineligible Instruction"
+    },
+    {
+      "from": "return_instruction_to_rm",
+      "to": "end_event_instruction_rejected",
+      "flow_type": "sequence"
+    },
+    {
+      "from": "instruction_check_decision",
+      "to": "kyc_aml_regulatory_confirmation",
+      "flow_type": "sequence",
+      "condition_label": "Eligible and Complete Instruction"
+    },
+    {
+      "from": "kyc_aml_regulatory_confirmation",
+      "to": "compliance_review_decision",
+      "flow_type": "sequence"
+    },
+    {
+      "from": "compliance_review_decision",
+      "to": "enhanced_compliance_review_escalation",
+      "flow_type": "compliance_check_flow",
+      "condition_label": "High-risk or Cross-border Case",
+      "regulatory_exception_flag": true
+    },
+    {
+      "from": "enhanced_compliance_review_escalation",
+      "to": "asset_valuation_feasibility_assessment",
+      "flow_type": "sequence"
+    },
+    {
+      "from": "compliance_review_decision",
+      "to": "asset_valuation_feasibility_assessment",
+      "flow_type": "sequence",
+      "condition_label": "Compliance Approved (Standard Risk)"
+    },
+    {
+      "from": "asset_valuation_feasibility_assessment",
+      "to": "asset_feasibility_decision",
+      "flow_type": "sequence"
+    },
+    {
+      "from": "asset_feasibility_decision",
+      "to": "defer_illiquid_assets",
+      "flow_type": "exception_path",
+      "condition_label": "Illiquid Assets Identified"
+    },
+    {
+      "from": "defer_illiquid_assets",
+      "to": "end_event_asset_deferred",
+      "flow_type": "sequence"
+    },
+    {
+      "from": "asset_feasibility_decision",
+      "to": "counterparty_coordination_transfer_booking",
+      "flow_type": "sequence",
+      "condition_label": "Asset Transfer Feasible"
+    },
+    {
+      "from": "counterparty_coordination_transfer_booking",
+      "to": "settlement_reconciliation",
+      "flow_type": "sequence"
+    },
+    {
+      "from": "settlement_reconciliation",
+      "to": "settlement_status_decision",
+      "flow_type": "sequence"
+    },
+    {
+      "from": "settlement_status_decision",
+      "to": "reprocess_settlement",
+      "flow_type": "exception_path",
+      "condition_label": "Failed or Partial Settlement"
+    },
+    {
+      "from": "reprocess_settlement",
+      "to": "settlement_reconciliation",
+      "flow_type": "conditional",
+      "condition_label": "Reprocess Settlement Attempt"
+    },
+    {
+      "from": "settlement_status_decision",
+      "to": "post_transfer_confirmation_client_notification",
+      "flow_type": "sequence",
+      "condition_label": "Successful Settlement"
+    },
+    {
+      "from": "post_transfer_confirmation_client_notification",
+      "to": "record_archival_audit_trail_maintenance",
+      "flow_type": "sequence"
+    },
+    {
+      "from": "record_archival_audit_trail_maintenance",
+      "to": "end_process_successful",
+      "flow_type": "sequence"
+    }
+  ],
+  "other": [
+    "Introduction: This SOP outlines the end-to-end operational procedure for processing client asset transfers involving securities and cash for Private Banking clients across global wealth and asset management entities. It applies to internal, external, domestic, and cross-border transfers.",
+    "Scope: This SOP covers operational processing, compliance review, valuation, settlement coordination, reconciliation, and record archival for client-initiated asset transfers.",
+    "Definitions & Terminologies: Includes terms such as Asset Transfer, Custodian, Maker-Checker, SWIFT MT540/542, Core Banking System, CRM, RACI, T+2 Settlement.",
+    "General Control Mechanism: The 'Maker-Checker' principle is mentioned in various steps (e.g., Step 2, Step 5) as a key mitigation strategy for processing and booking errors, enhancing control and reducing risk.",
+    "RACI Matrix general roles: RM (Responsible), Ops Supervisor (Accountable), Compliance (Consulted), Client (Informed), Ops Intake Analyst (Responsible), Ops Lead (Accountable), Audit (Informed), Ops Specialist (Responsible), Ops Manager (Accountable), Settlement Specialist (Responsible), Ops Head (Accountable), Counterparty Ops (Informed), Ops Reconciliation Analyst (Responsible), Audit Controller (Responsible)."
+  ]
+}

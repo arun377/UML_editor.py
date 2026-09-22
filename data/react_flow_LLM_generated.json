@@ -1,0 +1,249 @@
+[
+  {
+    "id": "catp_p001",
+    "name": "Client Asset Transfer Processing",
+    "description": "Process in Wealth Management (Global)",
+    "entryPoint": "n1",
+    "exitPoint": "n10",
+    "reference": "FINMA, FCA, MAS",
+    "confidence": 1.0,
+    "nodes": [
+      {
+        "id": "n1",
+        "type": "startEvent",
+        "data": {
+          "label": "Client Instruction Initiated",
+          "attributes": [
+            "Process begins when the client submits a transfer instruction via various channels."
+          ]
+        },
+        "size": {
+          "width": 100,
+          "height": 100
+        },
+        "position": {
+          "x": 200,
+          "y": 150
+        }
+      },
+      {
+        "id": "n2",
+        "type": "entity",
+        "data": {
+          "label": "Client Instruction Receipt and Logging",
+          "attributes": [
+            "Capture and log the client's asset transfer instruction, performing initial data and authorization validation."
+          ]
+        },
+        "size": {
+          "width": 160,
+          "height": 64
+        },
+        "position": {
+          "x": 400,
+          "y": 150
+        }
+      },
+      {
+        "id": "n3",
+        "type": "entity",
+        "data": {
+          "label": "Instruction Eligibility and Completeness Check",
+          "attributes": [
+            "Validate the instruction's completeness and eligibility, including account status, asset transferability, balance, destination, and sanction screening."
+          ]
+        },
+        "size": {
+          "width": 160,
+          "height": 64
+        },
+        "position": {
+          "x": 600,
+          "y": 150
+        }
+      },
+      {
+        "id": "n4",
+        "type": "decision",
+        "data": {
+          "label": "KYC/AML and Regulatory Compliance Confirmation",
+          "attributes": [
+            "Confirm regulatory compliance and absence of AML risks by reviewing KYC, AML risk rating, PEP status, and jurisdictional restrictions."
+          ]
+        },
+        "size": {
+          "width": 160,
+          "height": 64
+        },
+        "position": {
+          "x": 800,
+          "y": 150
+        }
+      },
+      {
+        "id": "n5",
+        "type": "entity",
+        "data": {
+          "label": "Asset Valuation and Transfer Feasibility Assessment",
+          "attributes": [
+            "Assess the feasibility of the transfer by valuing assets, verifying holdings, and confirming settlement cycles and liquidity."
+          ]
+        },
+        "size": {
+          "width": 160,
+          "height": 64
+        },
+        "position": {
+          "x": 1000,
+          "y": 150
+        }
+      },
+      {
+        "id": "n6",
+        "type": "entity",
+        "data": {
+          "label": "Counterparty Coordination and Transfer Booking",
+          "attributes": [
+            "Coordinate with the receiving custodian and formally book the transfer in the system, validating counterparty details and instruction format."
+          ]
+        },
+        "size": {
+          "width": 160,
+          "height": 64
+        },
+        "position": {
+          "x": 1200,
+          "y": 150
+        }
+      },
+      {
+        "id": "n7",
+        "type": "entity",
+        "data": {
+          "label": "Settlement and Reconciliation",
+          "attributes": [
+            "Execute the asset settlement and reconcile movements with custodian confirmations, managing any failed or partial settlement cases."
+          ]
+        },
+        "size": {
+          "width": 160,
+          "height": 64
+        },
+        "position": {
+          "x": 1400,
+          "y": 150
+        }
+      },
+      {
+        "id": "n8",
+        "type": "entity",
+        "data": {
+          "label": "Post-Transfer Confirmation and Client Notification",
+          "attributes": [
+            "Notify the client of the successful transfer and update internal records, ensuring accuracy and logging communication details."
+          ]
+        },
+        "size": {
+          "width": 160,
+          "height": 64
+        },
+        "position": {
+          "x": 1600,
+          "y": 150
+        }
+      },
+      {
+        "id": "n9",
+        "type": "entity",
+        "data": {
+          "label": "Record Archival and Audit Trail Maintenance",
+          "attributes": [
+            "Archive all transfer lifecycle documentation and maintain a comprehensive, audit-ready trail in compliance with retention policies."
+          ]
+        },
+        "size": {
+          "width": 160,
+          "height": 64
+        },
+        "position": {
+          "x": 1800,
+          "y": 150
+        }
+      },
+      {
+        "id": "n10",
+        "type": "endEvent",
+        "data": {
+          "label": "Process Concluded",
+          "attributes": [
+            "The client asset transfer process concludes after records are archived and audit trails maintained."
+          ]
+        },
+        "size": {
+          "width": 100,
+          "height": 100
+        },
+        "position": {
+          "x": 2000,
+          "y": 150
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "eE000-E001",
+        "source": "n1",
+        "target": "n2",
+        "label": null
+      },
+      {
+        "id": "eE001-E002",
+        "source": "n2",
+        "target": "n3",
+        "label": null
+      },
+      {
+        "id": "eE002-E003",
+        "source": "n3",
+        "target": "n4",
+        "label": null
+      },
+      {
+        "id": "eE003-E004",
+        "source": "n4",
+        "target": "n5",
+        "label": null
+      },
+      {
+        "id": "eE004-E005",
+        "source": "n5",
+        "target": "n6",
+        "label": null
+      },
+      {
+        "id": "eE005-E006",
+        "source": "n6",
+        "target": "n7",
+        "label": null
+      },
+      {
+        "id": "eE006-E007",
+        "source": "n7",
+        "target": "n8",
+        "label": null
+      },
+      {
+        "id": "eE007-E008",
+        "source": "n8",
+        "target": "n9",
+        "label": null
+      },
+      {
+        "id": "eE008-E009",
+        "source": "n9",
+        "target": "n10",
+        "label": null
+      }
+    ]
+  }
+]

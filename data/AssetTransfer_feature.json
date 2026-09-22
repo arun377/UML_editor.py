@@ -1,0 +1,302 @@
+ {
+    "process_id": "CATP_PB_001",
+    "process_name": "Client Asset Transfer Processing",
+    "industry_domain": "Wealth Management",
+    "region": "Global (with overlays for Switzerland, UK, Singapore)",
+    "regulatory_reference": [
+      "FINMA",
+      "FCA",
+      "MAS",
+      "SWIFT MT540/542",
+      "KYC",
+      "AML"
+    ],
+    "source": {
+      "document_name": "Standard Operating Procedure (SOP): Client Asset Transfer Processing",
+      "document_type": "SOP",
+      "language": "English",
+      "version": "1.0"
+    },
+    "entities": [
+      {
+        "id": "E_001",
+        "type": "start_event",
+        "name": "Client Instruction Initiated",
+        "lane": "Client",
+        "role_type": "Human",
+        "requires_compliance_log": false,
+        "original_text": "Triggered when the client submits a transfer instruction.",
+        "features": {}
+      },
+      {
+        "id": "E_002",
+        "type": "user_task",
+        "name": "Client Instruction Receipt",
+        "lane": "RM",
+        "role_type": "Human",
+        "risk_rating": "High",
+        "requires_compliance_log": true,
+        "original_text": "• Purpose: Capture and log the client’s request to transfer securities or cash assets. • Triggers & Inputs: Triggered when the client submits a transfer instruction via RM, digital portal, secure email, or signed form. • Personas & RACI: RM (Responsible), Ops Supervisor (Accountable), Compliance (Consulted), Client (Informed). • Data Elements & Validations: Client Account ID, Asset Identifier (ISIN/CUSIP), Quantity, Cash Amount, Destination Account. Validate format, authorization, and identity match. • Variations / Scenarios: Internal vs external transfer, expedited requests, incomplete instruction scenarios. • Controls / Risks & Mitigations: Fraud risk mitigated by channel authentication; misinterpretation risk mitigated by standardized templates and dual confirmation. • Outputs / Evidence & System of Record: Instruction reference generated in CRM/core system and archived copy stored with timestamp.",
+        "features": {
+          "triggers_inputs": "Client submits a transfer instruction via RM, digital portal, secure email, or signed form",
+          "data_elements_validations": "Client Account ID, Asset Identifier (ISIN/CUSIP), Quantity, Cash Amount, Destination Account. Validate format, authorization, and identity match.",
+          "controls_risks_mitigations": "Fraud risk mitigated by channel authentication; misinterpretation risk mitigated by standardized templates and dual confirmation.",
+          "outputs_evidence": "Instruction reference generated in CRM/core system and archived copy stored with timestamp"
+        }
+      },
+      {
+        "id": "E_003",
+        "type": "user_task",
+        "name": "Instruction Eligibility & Completeness Check",
+        "lane": "Ops Intake Analyst",
+        "role_type": "Human",
+        "risk_rating": "High",
+        "requires_compliance_log": true,
+        "original_text": "• Purpose: Validate completeness and eligibility before progressing. • Triggers & Inputs: Triggered immediately post-logging of instruction. • Personas & RACI: Ops Intake Analyst (Responsible), Ops Lead (Accountable), Compliance (Consulted), RM (Informed). • Data Elements & Validations: Check account status, asset transferability, sufficient balance, destination details, sanction screening trigger. • Variations / Scenarios: Missing information returned to RM; locked assets due to corporate events flagged and held. • Controls / Risks & Mitigations: Compliance breach risk mitigated via automated sanction screening; processing risk mitigated via maker-checker. • Outputs / Evidence & System of Record: Validation status updated in workflow tool and exception case logged when returned.",
+        "features": {
+          "triggers_inputs": "Triggered immediately post-logging of instruction",
+          "data_elements_validations": "Check account status, asset transferability, sufficient balance, destination details, sanction screening trigger.",
+          "controls_risks_mitigations": "Compliance breach risk mitigated via automated sanction screening; processing risk mitigated via maker-checker.",
+          "outputs_evidence": "Validation status updated in workflow tool and exception case logged when returned"
+        }
+      },
+      {
+        "id": "E_004",
+        "type": "exclusive_gateway",
+        "name": "Instruction Complete and Eligible?",
+        "original_text": "Variations / Scenarios: Missing information returned to RM; locked assets due to corporate events flagged and held.",
+        "features": {}
+      },
+      {
+        "id": "E_005",
+        "type": "task",
+        "name": "Return to RM for Clarification / Handle Locked Assets",
+        "lane": "Ops Intake Analyst / RM",
+        "role_type": "Human",
+        "risk_rating": "Medium",
+        "requires_compliance_log": true,
+        "original_text": "Missing information returned to RM; locked assets due to corporate events flagged and held.",
+        "features": {}
+      },
+      {
+        "id": "E_006",
+        "type": "risk_control",
+        "name": "KYC/AML & Regulatory Compliance Confirmation",
+        "lane": "Compliance Officer",
+        "role_type": "RegulatoryControl",
+        "risk_rating": "Critical",
+        "requires_compliance_log": true,
+        "original_text": "• Purpose: Ensure no regulatory violations or AML risks exist for the transfer. • Triggers & Inputs: Triggered after eligibility clearance from Step 2. • Personas & RACI: Compliance Officer (Responsible), Ops Lead (Accountable), RM (Consulted), Audit (Informed). • Data Elements & Validations: Review KYC last update date, AML risk rating, PEP status, jurisdiction-based regulatory restrictions. • Variations / Scenarios: High-risk or cross-border cases require enhanced review and compliance escalation. • Controls / Risks & Mitigations: AML breach risk mitigated with automated checks; approvals recorded. • Outputs / Evidence & System of Record: Compliance clearance flag logged in compliance module with timestamp.",
+        "region_variance": "jurisdiction-based regulatory restrictions, High-risk or cross-border cases",
+        "regulatory_tag": "AML/KYC",
+        "features": {
+          "triggers_inputs": "Triggered after eligibility clearance from Step 2",
+          "data_elements_validations": "Review KYC last update date, AML risk rating, PEP status, jurisdiction-based regulatory restrictions.",
+          "controls_risks_mitigations": "AML breach risk mitigated with automated checks; approvals recorded.",
+          "outputs_evidence": "Compliance clearance flag logged in compliance module with timestamp"
+        }
+      },
+      {
+        "id": "E_007",
+        "type": "user_task",
+        "name": "Asset Valuation & Transfer Feasibility Assessment",
+        "lane": "Ops Specialist",
+        "role_type": "Human",
+        "risk_rating": "Medium",
+        "requires_compliance_log": true,
+        "original_text": "• Purpose: Confirm asset availability and feasibility of transfer based on holdings and settlement cycles. • Triggers & Inputs: Triggered upon regulatory clearance. • Personas & RACI: Ops Specialist (Responsible), Ops Manager (Accountable), RM (Consulted), Client (Informed). • Data Elements & Validations: Verify holding quantity, real-time price feed, settlement cycle (T+1/T+2), liquidity status. • Variations / Scenarios: Partial holding requests adjusted; illiquid assets deferred pending liquidity window. • Controls / Risks & Mitigations: Valuation risk mitigated via real-time pricing engine and dual verification. • Outputs / Evidence & System of Record: Feasibility confirmation recorded in operations dashboard.",
+        "features": {
+          "triggers_inputs": "Triggered upon regulatory clearance",
+          "data_elements_validations": "Verify holding quantity, real-time price feed, settlement cycle (T+1/T+2), liquidity status.",
+          "controls_risks_mitigations": "Valuation risk mitigated via real-time pricing engine and dual verification.",
+          "outputs_evidence": "Feasibility confirmation recorded in operations dashboard"
+        }
+      },
+      {
+        "id": "E_008",
+        "type": "user_task",
+        "name": "Counterparty Coordination & Transfer Booking",
+        "lane": "Settlement Specialist",
+        "role_type": "Human",
+        "risk_rating": "High",
+        "requires_compliance_log": true,
+        "original_text": "• Purpose: Coordinate with receiving custodian and book transfer in system. • Triggers & Inputs: Triggered upon feasibility confirmation. • Personas & RACI: Settlement Specialist (Responsible), Ops Head (Accountable), Compliance (Consulted), Counterparty Ops (Informed). • Data Elements & Validations: Validate BIC/SWIFT details, counterparty custodian code, instruction format compliance. • Variations / Scenarios: Internal booking vs SWIFT external booking, domestic vs cross-border variations. • Controls / Risks & Mitigations: Booking errors mitigated via SWIFT template validation and maker-checker controls. • Outputs / Evidence & System of Record: Booking confirmation stored in core system; SWIFT logs retained for audit.",
+        "regulatory_tag": "SWIFT",
+        "features": {
+          "triggers_inputs": "Triggered upon feasibility confirmation",
+          "data_elements_validations": "Validate BIC/SWIFT details, counterparty custodian code, instruction format compliance.",
+          "controls_risks_mitigations": "Booking errors mitigated via SWIFT template validation and maker-checker controls.",
+          "outputs_evidence": "Booking confirmation stored in core system; SWIFT logs retained for audit."
+        }
+      },
+      {
+        "id": "E_009",
+        "type": "service_task",
+        "name": "Settlement & Reconciliation",
+        "lane": "Ops Reconciliation Analyst",
+        "role_type": "System",
+        "risk_rating": "Critical",
+        "requires_compliance_log": true,
+        "original_text": "• Purpose: Execute settlement and reconcile asset movement with custodian confirmations. • Triggers & Inputs: Triggered on booking completion. • Personas & RACI: Ops Reconciliation Analyst (Responsible), Ops Lead (Accountable), Audit (Consulted), RM (Informed). • Data Elements & Validations: Validate settlement date, quantity vs confirmation, cash receipt confirmation. • Variations / Scenarios: Failed or partial settlement cases flagged and reprocessed. • Controls / Risks & Mitigations: Settlement failure risk mitigated via automated reconciliation tool and manual exception queue. • Outputs / Evidence & System of Record: Reconciliation report stored in operations repository and holdings updated in core banking system.",
+        "features": {
+          "triggers_inputs": "Triggered on booking completion",
+          "data_elements_validations": "Validate settlement date, quantity vs confirmation, cash receipt confirmation.",
+          "controls_risks_mitigations": "Settlement failure risk mitigated via automated reconciliation tool and manual exception queue.",
+          "outputs_evidence": "Reconciliation report stored in operations repository and holdings updated in core banking system."
+        }
+      },
+      {
+        "id": "E_010",
+        "type": "exclusive_gateway",
+        "name": "Settlement Successful?",
+        "original_text": "Variations / Scenarios: Failed or partial settlement cases flagged and reprocessed.",
+        "features": {}
+      },
+      {
+        "id": "E_011",
+        "type": "task",
+        "name": "Reprocess Settlement",
+        "lane": "Ops Reconciliation Analyst",
+        "role_type": "Human",
+        "risk_rating": "High",
+        "requires_compliance_log": true,
+        "original_text": "Failed or partial settlement cases flagged and reprocessed.",
+        "features": {}
+      },
+      {
+        "id": "E_012",
+        "type": "user_task",
+        "name": "Post-Transfer Confirmation & Client Notification",
+        "lane": "RM",
+        "role_type": "Human",
+        "risk_rating": "Low",
+        "requires_compliance_log": true,
+        "original_text": "• Purpose: Inform client and update records post successful transfer and reconciliation. • Triggers & Inputs: Triggered upon successful reconciliation status. • Personas & RACI: RM (Responsible), Ops Supervisor (Accountable), Client (Informed). • Data Elements & Validations: Ensure notification content accuracy, validate client contact channel. • Variations / Scenarios: Digital vs manual notification; priority clients receive RM confirmation call. • Controls / Risks & Mitigations: Miscommunication risk mitigated via approved communication templates. • Outputs / Evidence & System of Record: Notification log added to CRM with timestamp and acknowledgment record.",
+        "features": {
+          "triggers_inputs": "Triggered upon successful reconciliation status",
+          "data_elements_validations": "Ensure notification content accuracy, validate client contact channel.",
+          "controls_risks_mitigations": "Miscommunication risk mitigated via approved communication templates.",
+          "outputs_evidence": "Notification log added to CRM with timestamp and acknowledgment record."
+        }
+      },
+      {
+        "id": "E_013",
+        "type": "audit_step",
+        "name": "Record Archival & Audit Trail Maintenance",
+        "lane": "Audit Controller",
+        "role_type": "AuditCheckpoint",
+        "risk_rating": "High",
+        "requires_compliance_log": true,
+        "original_text": "• Purpose: Archive full transfer lifecycle documentation and maintain audit-ready trail. • Triggers & Inputs: Triggered after client notification and closure. • Personas & RACI: Audit Controller (Responsible), Ops Head (Accountable), Compliance (Consulted). • Data Elements & Validations: Validate completeness of document bundle, retention policy compliance, hash signature integrity. • Variations / Scenarios: Region-specific retention durations applied (e.g., Switzerland 10 years, UK 7 years, SG 5 years). • Controls / Risks & Mitigations: Record tamper risk mitigated via secure archival and restricted access vault. • Outputs / Evidence & System of Record: Archived reference ID generated and linked to audit repository.",
+        "region_variance": "Switzerland 10 years, UK 7 years, SG 5 years",
+        "features": {
+          "triggers_inputs": "Triggered after client notification and closure",
+          "data_elements_validations": "Validate completeness of document bundle, retention policy compliance, hash signature integrity.",
+          "controls_risks_mitigations": "Record tamper risk mitigated via secure archival and restricted access vault.",
+          "outputs_evidence": "Archived reference ID generated and linked to audit repository."
+        }
+      },
+      {
+        "id": "E_014",
+        "type": "end_event",
+        "name": "Asset Transfer Completed and Archived",
+        "requires_compliance_log": false,
+        "original_text": "All assets successfully transferred and records archived.",
+        "features": {}
+      }
+    ],
+    "flows": [
+      {
+        "from": "E_001",
+        "to": "E_002",
+        "flow_type": "sequence"
+      },
+      {
+        "from": "E_002",
+        "to": "E_003",
+        "flow_type": "sequence"
+      },
+      {
+        "from": "E_003",
+        "to": "E_004",
+        "flow_type": "sequence"
+      },
+      {
+        "from": "E_004",
+        "to": "E_006",
+        "flow_type": "conditional",
+        "condition_label": "No, Incomplete/Ineligible"
+      },
+      {
+        "from": "E_006",
+        "to": "E_002",
+        "flow_type": "exception_path",
+        "condition_label": "Resubmission after Clarification/Resolution"
+      },
+      {
+        "from": "E_004",
+        "to": "E_006",
+        "flow_type": "conditional",
+        "condition_label": "Yes, Complete & Eligible"
+      },
+      {
+        "from": "E_004",
+        "to": "E_005",
+        "flow_type": "conditional",
+        "condition_label": "Yes, Complete & Eligible"
+      },
+      {
+        "from": "E_005",
+        "to": "E_007",
+        "flow_type": "sequence"
+      },
+      {
+        "from": "E_007",
+        "to": "E_008",
+        "flow_type": "sequence"
+      },
+      {
+        "from": "E_008",
+        "to": "E_009",
+        "flow_type": "sequence"
+      },
+      {
+        "from": "E_009",
+        "to": "E_010",
+        "flow_type": "sequence"
+      },
+      {
+        "from": "E_010",
+        "to": "E_011",
+        "flow_type": "conditional",
+        "condition_label": "No, Failed/Partial"
+      },
+      {
+        "from": "E_011",
+        "to": "E_009",
+        "flow_type": "exception_path",
+        "condition_label": "Retry Settlement"
+      },
+      {
+        "from": "E_010",
+        "to": "E_012",
+        "flow_type": "conditional",
+        "condition_label": "Yes"
+      },
+      {
+        "from": "E_012",
+        "to": "E_013",
+        "flow_type": "sequence"
+      },
+      {
+        "from": "E_013",
+        "to": "E_014",
+        "flow_type": "sequence"
+      }
+    ],
+    "other": [
+      "Introduction: This SOP outlines the end-to-end operational procedure for processing client asset transfers involving securities and cash for Private Banking clients across global wealth and asset management entities. It applies to internal, external, domestic, and cross-border transfers.",
+      "Scope: This SOP covers operational processing, compliance review, valuation, settlement coordination, reconciliation, and record archival for client-initiated asset transfers.",
+      "Definitions & Terminologies: Includes terms such as Asset Transfer, Custodian, Maker-Checker, SWIFT MT540/542, Core Banking System, CRM, RACI, T+2 Settlement."
+    ]
+  }

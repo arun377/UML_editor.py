@@ -1,0 +1,251 @@
+{
+  "process_id": "PROC_CLIENT_ASSET_TRANSFER_GLOBAL",
+  "process_name": "nothing",
+  "industry_domain": "Wealth Management",
+  "region": "Global",
+  "regulatory_reference": [
+    "FINMA",
+    "FCA",
+    "MAS",
+    "KYC",
+    "AML",
+    "Basel III"
+  ],
+  "source": {
+    "document_name": "Final_Global_Client_Asset_Transfer_SOP.docx",
+    "document_type": "SOP",
+    "language": "en",
+    "version": "1.0"
+  },
+  "entities": [
+    {
+      "id": "START_EVENT_001",
+      "type": "start_event",
+      "name": "Start Asset Transfer Request",
+      "lane": "Client",
+      "role_type": "Human",
+      "risk_rating": null,
+      "requires_compliance_log": null,
+      "original_text": "Client submits asset transfer request via RM, portal, secure email or form.",
+      "region_variance": "Global",
+      "regulatory_tag": "KYC",
+      "sequence": 0,
+      "x": -561.06,
+      "y": -93.64249999999997
+    },
+    {
+      "id": "TASK_001",
+      "type": "user_task",
+      "name": "Capture and Log Client Instruction",
+      "lane": "Relationship Manager (RM)",
+      "role_type": "Human",
+      "risk_rating": "Medium",
+      "requires_compliance_log": true,
+      "original_text": "Capture and log the client's request to transfer securities or cash assets. Instruction reference generated in CRM/core system and archived.",
+      "region_variance": "Global",
+      "regulatory_tag": "KYC",
+      "sequence": 1,
+      "x": -248.52250000000004,
+      "y": -99.98749999999993
+    },
+    {
+      "id": "TASK_002",
+      "type": "manual_check",
+      "name": "Validate Instruction Eligibility and Completeness",
+      "lane": "Ops Intake Analyst",
+      "role_type": "Human",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "original_text": "Validate completeness and eligibility before progressing: account status, asset transferability, sufficient balance, destination details, sanction screening trigger.",
+      "region_variance": "Global",
+      "regulatory_tag": "AML",
+      "sequence": 2,
+      "x": 87.6,
+      "y": -119.255
+    },
+    {
+      "id": "TASK_003",
+      "type": "risk_control",
+      "name": "KYC/AML & Regulatory Compliance Confirmation",
+      "lane": "Compliance Officer",
+      "role_type": "RegulatoryControl",
+      "risk_rating": "Critical",
+      "requires_compliance_log": true,
+      "original_text": "Ensure no regulatory violations or AML risks exist for the transfer. Review KYC last update date, AML risk rating, PEP status, jurisdiction-based regulatory restrictions.",
+      "region_variance": "Global",
+      "regulatory_tag": "AML",
+      "sequence": 3,
+      "x": 82.34249999999997,
+      "y": 91.55250000000001
+    },
+    {
+      "id": "TASK_004",
+      "type": "service_task",
+      "name": "Asset Valuation & Transfer Feasibility Assessment",
+      "lane": "Ops Specialist",
+      "role_type": "System",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "original_text": "Confirm asset availability and feasibility of transfer based on holdings and settlement cycles. Verify holding quantity, real-time price feed, settlement cycle (T+1/T+2), liquidity status.",
+      "region_variance": "Global",
+      "regulatory_tag": "Market Risk",
+      "sequence": 4,
+      "x": 486.23749999999995,
+      "y": 117.64999999999998
+    },
+    {
+      "id": "TASK_005",
+      "type": "user_task",
+      "name": "Counterparty Coordination & Transfer Booking",
+      "lane": "Settlement Specialist",
+      "role_type": "Human",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "original_text": "Coordinate with receiving custodian and book transfer in system. Validate BIC/SWIFT details, counterparty custodian code, instruction format compliance.",
+      "region_variance": "Global",
+      "regulatory_tag": "Operational Risk",
+      "sequence": 5,
+      "x": 488.79999999999995,
+      "y": -147.27999999999997
+    },
+    {
+      "id": "TASK_006",
+      "type": "service_task",
+      "name": "Settlement & Reconciliation",
+      "lane": "Reconciliation Team",
+      "role_type": "System",
+      "risk_rating": "High",
+      "requires_compliance_log": true,
+      "original_text": "Execute settlement and reconcile asset movement with custodian confirmations. Validate settlement date, quantity vs confirmation, cash receipt confirmation. Handle failed or partial settlements.",
+      "region_variance": "Global",
+      "regulatory_tag": "Settlement Risk",
+      "sequence": 6,
+      "x": 488.7350000000001,
+      "y": -347.2474999999999
+    },
+    {
+      "id": "TASK_007",
+      "type": "user_task",
+      "name": "Post-Transfer Confirmation & Client Notification",
+      "lane": "Relationship Manager (RM)",
+      "role_type": "Human",
+      "risk_rating": "Low",
+      "requires_compliance_log": true,
+      "original_text": "Inform client and update records post successful transfer and reconciliation. Ensure notification content accuracy and validate client contact channel.",
+      "region_variance": "Global",
+      "regulatory_tag": "Client Communication",
+      "sequence": 7,
+      "x": 92.06750000000002,
+      "y": -346.96500000000003
+    },
+    {
+      "id": "TASK_008",
+      "type": "audit_step",
+      "name": "Record Archival & Audit Trail Maintenance",
+      "lane": "Audit Controller",
+      "role_type": "AuditCheckpoint",
+      "risk_rating": "Medium",
+      "requires_compliance_log": true,
+      "original_text": "Archive full transfer lifecycle documentation and maintain audit-ready trail. Validate completeness of document bundle and retention policy compliance.",
+      "region_variance": "Global",
+      "regulatory_tag": "Record Retention",
+      "sequence": 8,
+      "x": -258.87,
+      "y": -352.7725
+    },
+    {
+      "id": "END_EVENT_001",
+      "type": "end_event",
+      "name": "Close Transfer Case",
+      "lane": "System",
+      "role_type": "System",
+      "risk_rating": null,
+      "requires_compliance_log": null,
+      "original_text": "Transfer process closed and archived reference generated.",
+      "region_variance": "Global",
+      "regulatory_tag": "Archive",
+      "sequence": 9,
+      "x": -499.0,
+      "y": -341.0
+    }
+  ],
+  "flows": [
+    {
+      "from": "START_EVENT_001",
+      "to": "TASK_001",
+      "flow_type": "sequence",
+      "condition_label": "Client Initiated",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "TASK_001",
+      "to": "TASK_002",
+      "flow_type": "sequence",
+      "condition_label": "Instruction Logged",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "TASK_002",
+      "to": "TASK_003",
+      "flow_type": "conditional",
+      "condition_label": "Eligibility Confirmed",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "TASK_002",
+      "to": "TASK_001",
+      "flow_type": "exception_path",
+      "condition_label": "Incomplete / Missing Info - Return to RM",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "TASK_003",
+      "to": "TASK_004",
+      "flow_type": "sequence",
+      "condition_label": "Compliance Cleared",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "TASK_004",
+      "to": "TASK_005",
+      "flow_type": "sequence",
+      "condition_label": "Feasibility Confirmed",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "TASK_005",
+      "to": "TASK_006",
+      "flow_type": "sequence",
+      "condition_label": "Booking Completed",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "TASK_006",
+      "to": "TASK_006",
+      "flow_type": "conditional",
+      "condition_label": "Failed or Partial Settlement - Reprocess",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "TASK_006",
+      "to": "TASK_007",
+      "flow_type": "sequence",
+      "condition_label": "Settlement Confirmed",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "TASK_007",
+      "to": "TASK_008",
+      "flow_type": "sequence",
+      "condition_label": "Notification Sent",
+      "regulatory_exception_flag": false
+    },
+    {
+      "from": "TASK_008",
+      "to": "END_EVENT_001",
+      "flow_type": "sequence",
+      "condition_label": "Archival Completed",
+      "regulatory_exception_flag": false
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Unified Process Schema for BPMN-Compatible Banking SOP",
+ "type": "object",
+ "properties": {
+   "process_id": { "type": "string", "description": "Unique identifier for the process" },
+   "process_name": { "type": "string" },
+   "industry_domain": { "type": "string", "enum": ["Retail Banking", "Corporate Banking", "Payments", "KYC/AML", "Risk & Compliance", "Lending", "Treasury", "Wealth Management"] },
+   "region": { "type": "string", "description": "Applicable geography (e.g., APAC, EU, US)" },
+   "regulatory_reference": {
+     "type": "array",
+     "items": { "type": "string", "description": "Reference to regulatory standards (e.g., PCI-DSS, Basel III, KYC Rule Code)" }
+   },
+   "source": {
+     "type": "object",
+     "properties": {
+       "document_name": { "type": "string" },
+       "document_type": { "type": "string", "enum": ["SOP", "Policy", "Guideline", "User Manual", "BPMN XML", "Visio Export"] },
+       "language": { "type": "string" },
+       "version": { "type": "string" }
+     },
+     "required": ["document_name"]
+   },
+   "entities": {
+     "type": "array",
+     "description": "Process nodes (Tasks, Events, Gateways)",
+     "items": {
+       "type": "object",
+       "properties": {
+         "id": { "type": "string" },
+         "type": { "type": "string", "enum": ["task", "user_task", "service_task", "decision_point", "exclusive_gateway", "parallel_gateway", "start_event", "end_event", "manual_check", "risk_control", "audit_step"] },
+         "name": { "type": "string" },
+         "lane": { "type": "string", "description": "E.g., Operations, Compliance, KYC Team, Audit Officer" },
+         "role_type": { "type": "string", "enum": ["Human", "System", "RegulatoryControl", "AuditCheckpoint", "RiskAssessment", "FraudMonitoring"] },
+         "risk_rating": { "type": "string", "enum": ["Low", "Medium", "High", "Critical"], "description": "BFSI-specific risk sensitivity"},
+         "requires_compliance_log": { "type": "boolean", "description": "Whether this step must be logged for regulatory audit" },
+         "original_text": { "type": "string", "description": "Raw extracted text snippet from SOP" },
+         "region_variance": { "type": "string", "description": "If specific to one region" },
+         "regulatory_tag": { "type": "string", "description": "AML/KYC/PCI/Basel reference" },
+         "sequence": { "type": "integer" }
+       },
+       "required": ["id", "type", "name"]
+     }
+   },
+   "flows": {
+     "type": "array",
+     "description": "Edges between process nodes",
+     "items": {
+       "type": "object",
+       "properties": {
+         "from": { "type": "string" },
+         "to": { "type": "string" },
+         "flow_type": { "type": "string", "enum": ["sequence", "conditional", "escalation", "exception_path", "compliance_check_flow"] },
+         "condition_label": { "type": "string", "description": "Yes/No or Approval/Reject etc." },
+         "regulatory_exception_flag": { "type": "boolean", "description": "If this path exists due to compliance rule" }
+       },
+       "required": ["from", "to", "flow_type"]
+     }
+   }
+ },
+ "required": ["process_id", "process_name", "entities", "flows"]
+}

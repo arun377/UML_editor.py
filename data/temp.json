@@ -1,0 +1,1155 @@
+{
+      "status": "success",
+      "result": {
+        "subgraphs": [
+          {
+            "score": 0.8811,
+            "size": {
+              "nodes_a": 2,
+              "nodes_b": 2,
+              "edges": 1
+            },
+            "a_nodes": [
+              "G_INCOMPLETE_OR_LOCKED",
+              "T_RETURN_TO_RM"
+            ],
+            "b_nodes": [
+              "G_INTL_BENEFICIARY",
+              "T_INFO_GATHER"
+            ],
+            "a_edges": [
+              {
+                "from": "G_INCOMPLETE_OR_LOCKED",
+                "to": "T_RETURN_TO_RM"
+              }
+            ],
+            "b_edges": [
+              {
+                "from": "G_INTL_BENEFICIARY",
+                "to": "T_INFO_GATHER"
+              }
+            ],
+            "mapping_subset": [
+              {
+                "match_id": 6,
+                "p1_id": "PB-AT-Global-001",
+                "p1_step_id": "G_INCOMPLETE_OR_LOCKED",
+                "p2_id": "RB-AT-001",
+                "p2_step_id": "G_INTL_BENEFICIARY",
+                "score": 1,
+                "explanation": {
+                  "match_id": 6,
+                  "reason": "Both processes feature an exclusive gateway with the identical name 'Incomplete / Locked Asset?', indicating a common decision point for checking asset status.",
+                  "key_similarities": [
+                    "exclusive_gateway",
+                    "Incomplete / Locked Asset?"
+                  ],
+                  "confidence": "high"
+                }
+              },
+              {
+                "match_id": 7,
+                "p1_id": "PB-AT-Global-001",
+                "p1_step_id": "T_RETURN_TO_RM",
+                "p2_id": "RB-AT-001",
+                "p2_step_id": "T_INFO_GATHER",
+                "score": 0.7622,
+                "explanation": {
+                  "match_id": 7,
+                  "reason": "Both processes include a manual check step named 'Return & Rectify Instruction', signifying a shared manual intervention point for correcting transfer instructions.",
+                  "key_similarities": [
+                    "manual_check",
+                    "Return & Rectify Instruction"
+                  ],
+                  "confidence": "high"
+                }
+              }
+            ],
+            "structure_summary": {
+              "shape_signature": "linear_path",
+              "gateway_types_present": [
+                "exclusive_gateway"
+              ],
+              "type_counts": {
+                "exclusive_gateway": 1,
+                "manual_check": 1
+              },
+              "lanes": [
+                "Ops Intake",
+                "RM"
+              ],
+              "risk_counts": {
+                "Low": 1,
+                "Medium": 1
+              },
+              "flow_type_counts": {
+                "conditional": 1
+              }
+            },
+            "regulatory_coverage": {
+              "tags_a": [],
+              "tags_b": [],
+              "exception_flows_a": 0,
+              "exception_flows_b": 0
+            }
+          },
+          {
+            "score": 0.8526,
+            "size": {
+              "nodes_a": 5,
+              "nodes_b": 5,
+              "edges": 4
+            },
+            "a_nodes": [
+              "E_START",
+              "G_AUTH_SUCCESS",
+              "T_AUTH_RETRY",
+              "T_AUTH_VERIFY",
+              "T_CAPTURE_INSTR"
+            ],
+            "b_nodes": [
+              "E_START",
+              "G_RISK_PATTERN",
+              "T_AUTH_FRAUD",
+              "T_CAPTURE_REQ",
+              "T_MANUAL_REVIEW"
+            ],
+            "a_edges": [
+              {
+                "from": "E_START",
+                "to": "T_CAPTURE_INSTR"
+              },
+              {
+                "from": "T_CAPTURE_INSTR",
+                "to": "T_AUTH_VERIFY"
+              },
+              {
+                "from": "T_AUTH_VERIFY",
+                "to": "G_AUTH_SUCCESS"
+              },
+              {
+                "from": "G_AUTH_SUCCESS",
+                "to": "T_AUTH_RETRY"
+              }
+            ],
+            "b_edges": [
+              {
+                "from": "E_START",
+                "to": "T_CAPTURE_REQ"
+              },
+              {
+                "from": "T_CAPTURE_REQ",
+                "to": "T_AUTH_FRAUD"
+              },
+              {
+                "from": "T_AUTH_FRAUD",
+                "to": "G_RISK_PATTERN"
+              },
+              {
+                "from": "G_RISK_PATTERN",
+                "to": "T_MANUAL_REVIEW"
+              }
+            ],
+            "mapping_subset": [
+              {
+                "match_id": 1,
+                "p1_id": "PB-AT-Global-001",
+                "p1_step_id": "E_START",
+                "p2_id": "RB-AT-001",
+                "p2_step_id": "E_START",
+                "score": 0.7116,
+                "explanation": {
+                  "match_id": 1,
+                  "reason": "Both are 'start_event' entities, indicating the initiation of a process. While names differ ('Client Instruction Received' vs. 'Transfer Initiated'), they both signify the beginning of a transfer workflow.",
+                  "key_similarities": [
+                    "start_event type",
+                    "process initiation"
+                  ],
+                  "confidence": "medium"
+                }
+              },
+              {
+                "match_id": 4,
+                "p1_id": "PB-AT-Global-001",
+                "p1_step_id": "G_AUTH_SUCCESS",
+                "p2_id": "RB-AT-001",
+                "p2_step_id": "G_RISK_PATTERN",
+                "score": 0.905,
+                "explanation": {
+                  "match_id": 4,
+                  "reason": "Both are 'exclusive_gateway' entities with identical names, 'Authentication Successful?', serving as a decision point to check the outcome of an authentication step.",
+                  "key_similarities": [
+                    "exclusive_gateway type",
+                    "identical name",
+                    "decision point for authentication"
+                  ],
+                  "confidence": "high"
+                }
+              },
+              {
+                "match_id": 5,
+                "p1_id": "PB-AT-Global-001",
+                "p1_step_id": "T_AUTH_RETRY",
+                "p2_id": "RB-AT-001",
+                "p2_step_id": "T_MANUAL_REVIEW",
+                "score": 1,
+                "explanation": {
+                  "match_id": 5,
+                  "reason": "Both are 'manual_check' entities with identical names, 'Manual Authentication Review', indicating a human intervention for reviewing authentication outcomes.",
+                  "key_similarities": [
+                    "manual_check type",
+                    "identical name",
+                    "human review of authentication"
+                  ],
+                  "confidence": "high"
+                }
+              },
+              {
+                "match_id": 3,
+                "p1_id": "PB-AT-Global-001",
+                "p1_step_id": "T_AUTH_VERIFY",
+                "p2_id": "RB-AT-001",
+                "p2_step_id": "T_AUTH_FRAUD",
+                "score": 0.8943,
+                "explanation": {
+                  "match_id": 3,
+                  "reason": "Both are 'service_task' entities with identical names, 'Authenticate and Verify Identity', representing an automated or system-driven step for identity verification.",
+                  "key_similarities": [
+                    "service_task type",
+                    "identical name",
+                    "identity verification"
+                  ],
+                  "confidence": "high"
+                }
+              },
+              {
+                "match_id": 2,
+                "p1_id": "PB-AT-Global-001",
+                "p1_step_id": "T_CAPTURE_INSTR",
+                "p2_id": "RB-AT-001",
+                "p2_step_id": "T_CAPTURE_REQ",
+                "score": 0.7523,
+                "explanation": {
+                  "match_id": 2,
+                  "reason": "Both are 'user_task' entities with identical names, 'Capture Transfer Request', signifying a step where a user inputs the details of a transfer request.",
+                  "key_similarities": [
+                    "user_task type",
+                    "identical name",
+                    "transfer request input"
+                  ],
+                  "confidence": "high"
+                }
+              }
+            ],
+            "structure_summary": {
+              "shape_signature": "linear_path",
+              "gateway_types_present": [
+                "exclusive_gateway"
+              ],
+              "type_counts": {
+                "exclusive_gateway": 1,
+                "manual_check": 1,
+                "service_task": 1,
+                "start_event": 1,
+                "user_task": 1
+              },
+              "lanes": [
+                "Authentication",
+                "Authentication Engine",
+                "Client / RM",
+                "RM / Intake",
+                "Security Officer"
+              ],
+              "risk_counts": {
+                "High": 3,
+                "Medium": 2
+              },
+              "flow_type_counts": {
+                "conditional": 1,
+                "sequence": 3
+              }
+            },
+            "regulatory_coverage": {
+              "tags_a": [
+                "Identity Verification"
+              ],
+              "tags_b": [
+                "SCA/PSD2; Identity Verification"
+              ],
+              "exception_flows_a": 0,
+              "exception_flows_b": 0
+            }
+          },
+          {
+            "score": 0.8297,
+            "size": {
+              "nodes_a": 9,
+              "nodes_b": 9,
+              "edges": 8
+            },
+            "a_nodes": [
+              "E_END",
+              "G_SETTLEMENT_STATUS",
+              "T_ARCHIVE_AUDIT",
+              "T_BOOKING",
+              "T_CHECKER_APPROVAL",
+              "T_CLIENT_NOTIFY",
+              "T_MAKER_REVIEW",
+              "T_RECONCILIATION",
+              "T_SETTLEMENT_EXEC"
+            ],
+            "b_nodes": [
+              "E_END",
+              "G_CLEARING_SUCCESS",
+              "T_AUDIT_ARCHIVE",
+              "T_CHECKER_APPROVAL",
+              "T_CLEARING_POSTING",
+              "T_CLIENT_NOTIFICATION",
+              "T_MAKER_REVIEW",
+              "T_RECON",
+              "T_SETTLEMENT_INSTR"
+            ],
+            "a_edges": [
+              {
+                "from": "T_MAKER_REVIEW",
+                "to": "T_CHECKER_APPROVAL"
+              },
+              {
+                "from": "T_CHECKER_APPROVAL",
+                "to": "E_END"
+              },
+              {
+                "from": "T_SETTLEMENT_EXEC",
+                "to": "T_RECONCILIATION"
+              },
+              {
+                "from": "T_RECONCILIATION",
+                "to": "G_SETTLEMENT_STATUS"
+              },
+              {
+                "from": "G_SETTLEMENT_STATUS",
+                "to": "T_CLIENT_NOTIFY"
+              },
+              {
+                "from": "G_SETTLEMENT_STATUS",
+                "to": "T_BOOKING"
+              },
+              {
+                "from": "T_CLIENT_NOTIFY",
+                "to": "T_ARCHIVE_AUDIT"
+              },
+              {
+                "from": "T_ARCHIVE_AUDIT",
+                "to": "E_END"
+              }
+            ],
+            "b_edges": [
+              {
+                "from": "T_MAKER_REVIEW",
+                "to": "T_CHECKER_APPROVAL"
+              },
+              {
+                "from": "T_CHECKER_APPROVAL",
+                "to": "E_END"
+              },
+              {
+                "from": "T_CLEARING_POSTING",
+                "to": "T_RECON"
+              },
+              {
+                "from": "T_RECON",
+                "to": "G_CLEARING_SUCCESS"
+              },
+              {
+                "from": "G_CLEARING_SUCCESS",
+                "to": "T_CLIENT_NOTIFICATION"
+              },
+              {
+                "from": "G_CLEARING_SUCCESS",
+                "to": "T_SETTLEMENT_INSTR"
+              },
+              {
+                "from": "T_CLIENT_NOTIFICATION",
+                "to": "T_AUDIT_ARCHIVE"
+              },
+              {
+                "from": "T_AUDIT_ARCHIVE",
+                "to": "E_END"
+              }
+            ],
+            "mapping_subset": [
+              {
+                "match_id": 18,
+                "p1_id": "PB-AT-Global-001",
+                "p1_step_id": "E_END",
+                "p2_id": "RB-AT-001",
+                "p2_step_id": "E_END",
+                "score": 0.8575,
+                "explanation": {
+                  "match_id": 18,
+                  "reason": "Both processes conclude with an 'end_event' named 'Transfer Completed', indicating the successful finalization of the transfer.",
+                  "key_similarities": [
+                    "end_event",
+                    "Transfer Completed"
+                  ],
+                  "confidence": "high"
+                }
+              },
+              {
+                "match_id": 15,
+                "p1_id": "PB-AT-Global-001",
+                "p1_step_id": "G_SETTLEMENT_STATUS",
+                "p2_id": "RB-AT-001",
+                "p2_step_id": "G_CLEARING_SUCCESS",
+                "score": 0.9104,
+                "explanation": {
+                  "match_id": 15,
+                  "reason": "Both processes utilize an 'exclusive_gateway' to check if 'Clearing Successful?', serving as a decision point for the clearing outcome.",
+                  "key_similarities": [
+                    "exclusive_gateway",
+                    "Clearing Successful?"
+                  ],
+                  "confidence": "high"
+                }
+              },
+              {
+                "match_id": 17,
+                "p1_id": "PB-AT-Global-001",
+                "p1_step_id": "T_ARCHIVE_AUDIT",
+                "p2_id": "RB-AT-001",
+                "p2_step_id": "T_AUDIT_ARCHIVE",
+                "score": 0.8794,
+                "explanation": {
+                  "match_id": 17,
+                  "reason": "Both processes include an 'audit_step' for 'Audit Trail & Archival', ensuring proper record-keeping and compliance.",
+                  "key_similarities": [
+                    "audit_step",
+                    "Audit Trail & Archival"
+                  ],
+                  "confidence": "high"
+                }
+              },
+              {
+                "match_id": 10,
+                "p1_id": "PB-AT-Global-001",
+                "p1_step_id": "T_BOOKING",
+                "p2_id": "RB-AT-001",
+                "p2_step_id": "T_SETTLEMENT_INSTR",
+                "score": 0.7855,
+                "explanation": {
+                  "match_id": 10,
+                  "reason": "Both processes feature a 'service_task' to 'Generate Settlement Instructions', indicating an automated step for creating settlement directives.",
+                  "key_similarities": [
+                    "service_task",
+                    "Generate Settlement Instructions"
+                  ],
+                  "confidence": "medium"
+                }
+              },
+              {
+                "match_id": 12,
+                "p1_id": "PB-AT-Global-001",
+                "p1_step_id": "T_CHECKER_APPROVAL",
+                "p2_id": "RB-AT-001",
+                "p2_step_id": "T_CHECKER_APPROVAL",
+                "score": 0.848,
+                "explanation": {
+                  "match_id": 12,
+                  "reason": "Both processes involve a 'task' for 'Checker Approval', signifying a manual review and approval step by a second party.",
+                  "key_similarities": [
+                    "task",
+                    "Checker Approval"
+                  ],
+                  "confidence": "medium"
+                }
+              },
+              {
+                "match_id": 16,
+                "p1_id": "PB-AT-Global-001",
+                "p1_step_id": "T_CLIENT_NOTIFY",
+                "p2_id": "RB-AT-001",
+                "p2_step_id": "T_CLIENT_NOTIFICATION",
+                "score": 0.844,
+                "explanation": {
+                  "match_id": 16,
+                  "reason": "Both processes utilize a 'service_task' to 'Notify Client & Update Statement', an automated step for informing the client and updating their records.",
+                  "key_similarities": [
+                    "service_task",
+                    "Notify Client & Update Statement"
+                  ],
+                  "confidence": "medium"
+                }
+              },
+              {
+                "match_id": 11,
+                "p1_id": "PB-AT-Global-001",
+                "p1_step_id": "T_MAKER_REVIEW",
+                "p2_id": "RB-AT-001",
+                "p2_step_id": "T_MAKER_REVIEW",
+                "score": 0.7313,
+                "explanation": {
+                  "match_id": 11,
+                  "reason": "Both processes include a 'task' for 'Maker Review', indicating an initial manual review step by the transaction initiator.",
+                  "key_similarities": [
+                    "task",
+                    "Maker Review"
+                  ],
+                  "confidence": "low"
+                }
+              },
+              {
+                "match_id": 14,
+                "p1_id": "PB-AT-Global-001",
+                "p1_step_id": "T_RECONCILIATION",
+                "p2_id": "RB-AT-001",
+                "p2_step_id": "T_RECON",
+                "score": 0.8049,
+                "explanation": {
+                  "match_id": 14,
+                  "reason": "Both processes perform a 'service_task' for 'Reconciliation', an automated step to verify transaction consistency.",
+                  "key_similarities": [
+                    "service_task",
+                    "Reconciliation"
+                  ],
+                  "confidence": "medium"
+                }
+              },
+              {
+                "match_id": 13,
+                "p1_id": "PB-AT-Global-001",
+                "p1_step_id": "T_SETTLEMENT_EXEC",
+                "p2_id": "RB-AT-001",
+                "p2_step_id": "T_CLEARING_POSTING",
+                "score": 0.8064,
+                "explanation": {
+                  "match_id": 13,
+                  "reason": "Both processes execute a 'service_task' for 'Clearing & Final Posting', an automated step for the final processing and recording of the transaction.",
+                  "key_similarities": [
+                    "service_task",
+                    "Clearing & Final Posting"
+                  ],
+                  "confidence": "medium"
+                }
+              }
+            ],
+            "structure_summary": {
+              "shape_signature": "branched",
+              "gateway_types_present": [
+                "exclusive_gateway"
+              ],
+              "type_counts": {
+                "audit_step": 1,
+                "end_event": 1,
+                "exclusive_gateway": 1,
+                "service_task": 4,
+                "task": 2
+              },
+              "lanes": [
+                "Audit / Compliance",
+                "Back Office",
+                "Client",
+                "Ops Reconciliation",
+                "Ops Supervisor / Compliance",
+                "RM / Notification Engine",
+                "Settlement / Reconciliation",
+                "Settlement Engine / Custodian",
+                "Settlement Specialist"
+              ],
+              "risk_counts": {
+                "Critical": 1,
+                "High": 3,
+                "Low": 2,
+                "Medium": 3
+              },
+              "flow_type_counts": {
+                "conditional": 2,
+                "exception_path": 1,
+                "sequence": 5
+              }
+            },
+            "regulatory_coverage": {
+              "tags_a": [
+                "Maker-Checker",
+                "SWIFT MT540/542"
+              ],
+              "tags_b": [
+                "Dual Control (RBI/FCA/MAS)",
+                "Record Retention / AML",
+                "SWIFT Compliance"
+              ],
+              "exception_flows_a": 0,
+              "exception_flows_b": 0
+            }
+          }
+        ],
+        "overall_commentary": {
+          "overall_summary": "The analysis reveals three highly similar subprocess flows between Global Client Asset Transfer (Private Banking) and Retail Banking Asset Transfer. These common flows span critical stages, including the initial 'Client Instruction Received' and 'Authenticate and Verify Identity' sequence, a specific loop for handling 'Incomplete / Locked Asset?' leading to 'Return & Rectify Instruction', and the final stages encompassing 'Maker Review', 'Checker Approval', 'Reconciliation', 'Notify Client & Update Statement', and 'Audit Trail & Archival'. These shared functions are predominantly compliance-heavy, involving roles from `Ops Intake` and `Compliance` to `Back Office` and `Audit / Compliance`, indicating a strong standardization in core financial transaction processing and regulatory adherence across different banking segments.",
+          "dominant_patterns": [
+            "**Initiation and Authentication Flow:** A consistent pattern starts with 'Client Instruction Received' / 'Transfer Initiated', followed by 'Capture Transfer Request', then automated 'Authenticate and Verify Identity'. This leads to an 'Authentication Successful?' gateway, with a path to 'Manual Authentication Review' for failed attempts, demonstrating a standardized security and intake process.",
+            "**Incomplete Information Rectification Loop:** A specific shared flow involves an 'Incomplete / Locked Asset?' exclusive gateway. If the condition is met, the process branches to a 'Return & Rectify Instruction' manual check, indicating a common mechanism for addressing data quality or asset availability issues.",
+            "**Post-Settlement and Closure Chain:** A robust common pattern covers the final stages: 'Clearing & Final Posting' followed by 'Reconciliation', then a 'Clearing Successful?' gateway. This gateway leads to 'Notify Client & Update Statement' and subsequently 'Audit Trail & Archival' before the 'Transfer Completed' end event, ensuring proper financial closure, client communication, and regulatory record-keeping.",
+            "**Maker-Checker Approval Sequence:** A distinct approval pattern is observed with 'Maker Review' (performed by Back Office) followed by 'Checker Approval' (by Ops Supervisor / Compliance or Compliance Checker), highlighting a two-level verification process for critical steps."
+          ],
+          "lane_patterns": [
+            "**Shared Back Office / Compliance Oversight:** The 'Back Office' lane is identical for 'Maker Review' in both processes, indicating a standardized first-level verification. Similarly, 'Audit / Compliance' is consistently responsible for 'Audit Trail & Archival', highlighting a universal function.",
+            "**Specialized Authentication Roles:** While the automated 'Authenticate and Verify Identity' uses `Authentication Engine` in both, manual review for authentication failures involves specialized roles: `Security Officer` (Private Banking) and `Fraud Monitoring Officer` (Retail Banking), reflecting similar escalation paths for security concerns.",
+            "**Varied Intake, Similar Function:** The initial 'Capture Transfer Request' is handled by `RM / Intake` in Process A and `Digital Banking / Branch` in Process B, showing different client interaction channels but a shared core function of capturing request details.",
+            "**Converging Settlement & Reconciliation:** While 'Generate Settlement Instructions' involves `Settlement Specialist` (manual) vs. `Settlement Engine` (automated), the subsequent 'Reconciliation' is handled by similar roles: `Ops Reconciliation` and `Reconciliation Team`."
+          ],
+          "compliance_patterns": "The identified common flows are overwhelmingly compliance-heavy, with nearly all matched entities marked as `compliance: true`. Specific shared compliance steps include: 'Authenticate and Verify Identity' and 'Manual Authentication Review' (critical for KYC/AML), the 'Incomplete / Locked Asset?' check and 'Return & Rectify Instruction' (ensuring data integrity and regulatory adherence), the 'Maker Review' and 'Checker Approval' (fundamental internal controls for fraud prevention), 'Reconciliation' (for accurate financial reporting), and the 'Audit Trail & Archival' step (a direct regulatory requirement for immutable record-keeping). The consistent involvement of `Compliance`, `Security Officer`, `Fraud Monitoring Officer`, `Ops Supervisor / Compliance`, and `Audit / Compliance` lanes underscores the regulatory imperative driving these shared processes.",
+          "shared_business_functions": [
+            "Transfer Request Initiation and Capture",
+            "Identity Verification and Security Screening",
+            "Information Completeness Check and Rectification",
+            "Two-Level Operational Approval (Maker-Checker)",
+            "Settlement Instruction Generation and Execution",
+            "Transaction Reconciliation and Status Confirmation",
+            "Client Notification of Transfer Status",
+            "Regulatory Audit Trail and Archival"
+          ],
+          "overall_confidence": "high"
+        },
+        "common_flow_details": [
+          {
+            "subgraph_id": 1,
+            "score": 0.8811,
+            "size": {
+              "nodes_a": 2,
+              "nodes_b": 2,
+              "edges": 1
+            },
+            "entities": [
+              {
+                "match_score": 1,
+                "process_a": {
+                  "id": "G_INCOMPLETE_OR_LOCKED",
+                  "type": "exclusive_gateway",
+                  "name": "Incomplete / Locked Asset?",
+                  "lane": "Ops Intake",
+                  "original_text": "Check if information is complete.",
+                  "compliance": true
+                },
+                "process_b": {
+                  "id": "G_INTL_BENEFICIARY",
+                  "type": "exclusive_gateway",
+                  "name": "Incomplete / Locked Asset?",
+                  "lane": "Compliance",
+                  "original_text": "Check for missing information or locked assets.",
+                  "compliance": true
+                }
+              },
+              {
+                "match_score": 0.7622,
+                "process_a": {
+                  "id": "T_RETURN_TO_RM",
+                  "type": "manual_check",
+                  "name": "Return & Rectify Instruction",
+                  "lane": "RM",
+                  "original_text": "RM obtains missing info or resolves lock.",
+                  "compliance": true
+                },
+                "process_b": {
+                  "id": "T_INFO_GATHER",
+                  "type": "manual_check",
+                  "name": "Return & Rectify Instruction",
+                  "lane": "Customer Service",
+                  "original_text": "Gather missing information from client.",
+                  "compliance": true
+                }
+              }
+            ],
+            "flows_a": [
+              {
+                "from": "G_INCOMPLETE_OR_LOCKED",
+                "to": "T_RETURN_TO_RM"
+              }
+            ],
+            "flows_b": [
+              {
+                "from": "G_INTL_BENEFICIARY",
+                "to": "T_INFO_GATHER"
+              }
+            ]
+          },
+          {
+            "subgraph_id": 2,
+            "score": 0.8526,
+            "size": {
+              "nodes_a": 5,
+              "nodes_b": 5,
+              "edges": 4
+            },
+            "entities": [
+              {
+                "match_score": 0.7116,
+                "process_a": {
+                  "id": "E_START",
+                  "type": "start_event",
+                  "name": "Client Instruction Received",
+                  "lane": "Client / RM",
+                  "original_text": "Client submits transfer instruction via RM, digital portal, secure email, or signed form.",
+                  "compliance": false
+                },
+                "process_b": {
+                  "id": "E_START",
+                  "type": "start_event",
+                  "name": "Transfer Initiated",
+                  "lane": "Client",
+                  "original_text": "Client accesses channel and selects transfer.",
+                  "compliance": false
+                }
+              },
+              {
+                "match_score": 0.905,
+                "process_a": {
+                  "id": "G_AUTH_SUCCESS",
+                  "type": "exclusive_gateway",
+                  "name": "Authentication Successful?",
+                  "lane": "Authentication",
+                  "original_text": "Check if authentication passed.",
+                  "compliance": true
+                },
+                "process_b": {
+                  "id": "G_RISK_PATTERN",
+                  "type": "exclusive_gateway",
+                  "name": "Authentication Successful?",
+                  "lane": "Fraud Monitoring",
+                  "original_text": "Check authentication status and fraud patterns.",
+                  "compliance": true
+                }
+              },
+              {
+                "match_score": 1,
+                "process_a": {
+                  "id": "T_AUTH_RETRY",
+                  "type": "manual_check",
+                  "name": "Manual Authentication Review",
+                  "lane": "Security Officer",
+                  "original_text": "Manual review for failed authentication.",
+                  "compliance": true
+                },
+                "process_b": {
+                  "id": "T_MANUAL_REVIEW",
+                  "type": "manual_check",
+                  "name": "Manual Authentication Review",
+                  "lane": "Fraud Monitoring Officer",
+                  "original_text": "Manual review for failed or suspicious authentication.",
+                  "compliance": true
+                }
+              },
+              {
+                "match_score": 0.8943,
+                "process_a": {
+                  "id": "T_AUTH_VERIFY",
+                  "type": "service_task",
+                  "name": "Authenticate and Verify Identity",
+                  "lane": "Authentication Engine",
+                  "original_text": "Multi-factor authentication and identity verification.",
+                  "compliance": true
+                },
+                "process_b": {
+                  "id": "T_AUTH_FRAUD",
+                  "type": "service_task",
+                  "name": "Authenticate and Verify Identity",
+                  "lane": "Authentication Engine / Fraud Engine",
+                  "original_text": "MFA (OTP/biometric/PIN) and identity verification.",
+                  "compliance": true
+                }
+              },
+              {
+                "match_score": 0.7523,
+                "process_a": {
+                  "id": "T_CAPTURE_INSTR",
+                  "type": "user_task",
+                  "name": "Capture Transfer Request",
+                  "lane": "RM / Intake",
+                  "original_text": "Capture Asset Identifier (ISIN/CUSIP), quantity/cash, destination account.",
+                  "compliance": true
+                },
+                "process_b": {
+                  "id": "T_CAPTURE_REQ",
+                  "type": "user_task",
+                  "name": "Capture Transfer Request",
+                  "lane": "Digital Banking / Branch",
+                  "original_text": "Inputs beneficiary, IBAN/SWIFT, amount.",
+                  "compliance": true
+                }
+              }
+            ],
+            "flows_a": [
+              {
+                "from": "E_START",
+                "to": "T_CAPTURE_INSTR"
+              },
+              {
+                "from": "T_CAPTURE_INSTR",
+                "to": "T_AUTH_VERIFY"
+              },
+              {
+                "from": "T_AUTH_VERIFY",
+                "to": "G_AUTH_SUCCESS"
+              },
+              {
+                "from": "G_AUTH_SUCCESS",
+                "to": "T_AUTH_RETRY"
+              }
+            ],
+            "flows_b": [
+              {
+                "from": "E_START",
+                "to": "T_CAPTURE_REQ"
+              },
+              {
+                "from": "T_CAPTURE_REQ",
+                "to": "T_AUTH_FRAUD"
+              },
+              {
+                "from": "T_AUTH_FRAUD",
+                "to": "G_RISK_PATTERN"
+              },
+              {
+                "from": "G_RISK_PATTERN",
+                "to": "T_MANUAL_REVIEW"
+              }
+            ]
+          },
+          {
+            "subgraph_id": 3,
+            "score": 0.8297,
+            "size": {
+              "nodes_a": 9,
+              "nodes_b": 9,
+              "edges": 8
+            },
+            "entities": [
+              {
+                "match_score": 0.8575,
+                "process_a": {
+                  "id": "E_END",
+                  "type": "end_event",
+                  "name": "Transfer Completed",
+                  "lane": "Client",
+                  "original_text": "Process completed with audit trail.",
+                  "compliance": false
+                },
+                "process_b": {
+                  "id": "E_END",
+                  "type": "end_event",
+                  "name": "Transfer Completed",
+                  "lane": "Client",
+                  "original_text": "Final settled status recorded.",
+                  "compliance": false
+                }
+              },
+              {
+                "match_score": 0.9104,
+                "process_a": {
+                  "id": "G_SETTLEMENT_STATUS",
+                  "type": "exclusive_gateway",
+                  "name": "Clearing Successful?",
+                  "lane": "Settlement / Reconciliation",
+                  "original_text": "Check settlement status.",
+                  "compliance": true
+                },
+                "process_b": {
+                  "id": "G_CLEARING_SUCCESS",
+                  "type": "exclusive_gateway",
+                  "name": "Clearing Successful?",
+                  "lane": "Settlement",
+                  "original_text": "Check if clearing was successful.",
+                  "compliance": true
+                }
+              },
+              {
+                "match_score": 0.8794,
+                "process_a": {
+                  "id": "T_ARCHIVE_AUDIT",
+                  "type": "audit_step",
+                  "name": "Audit Trail & Archival",
+                  "lane": "Audit / Compliance",
+                  "original_text": "Archive lifecycle docs with regional retention rules.",
+                  "compliance": true
+                },
+                "process_b": {
+                  "id": "T_AUDIT_ARCHIVE",
+                  "type": "audit_step",
+                  "name": "Audit Trail & Archival",
+                  "lane": "Audit / Compliance",
+                  "original_text": "Consolidate logs and archive immutably.",
+                  "compliance": true
+                }
+              },
+              {
+                "match_score": 0.7855,
+                "process_a": {
+                  "id": "T_BOOKING",
+                  "type": "service_task",
+                  "name": "Generate Settlement Instructions",
+                  "lane": "Settlement Specialist",
+                  "original_text": "Validate BIC/SWIFT, custodian codes, instruction format.",
+                  "compliance": true
+                },
+                "process_b": {
+                  "id": "T_SETTLEMENT_INSTR",
+                  "type": "service_task",
+                  "name": "Generate Settlement Instructions",
+                  "lane": "Settlement Engine",
+                  "original_text": "Generate debit/credit entries; prepare SWIFT/RTGS/NEFT.",
+                  "compliance": true
+                }
+              },
+              {
+                "match_score": 0.848,
+                "process_a": {
+                  "id": "T_CHECKER_APPROVAL",
+                  "type": "task",
+                  "name": "Checker Approval",
+                  "lane": "Ops Supervisor / Compliance",
+                  "original_text": "Second-level approval with audit trail.",
+                  "compliance": true
+                },
+                "process_b": {
+                  "id": "T_CHECKER_APPROVAL",
+                  "type": "task",
+                  "name": "Checker Approval",
+                  "lane": "Compliance Checker",
+                  "original_text": "Checker reviews and approves/rejects.",
+                  "compliance": true
+                }
+              },
+              {
+                "match_score": 0.844,
+                "process_a": {
+                  "id": "T_CLIENT_NOTIFY",
+                  "type": "service_task",
+                  "name": "Notify Client & Update Statement",
+                  "lane": "RM / Notification Engine",
+                  "original_text": "Notify client and update CRM/core.",
+                  "compliance": true
+                },
+                "process_b": {
+                  "id": "T_CLIENT_NOTIFICATION",
+                  "type": "service_task",
+                  "name": "Notify Client & Update Statement",
+                  "lane": "Notification Engine",
+                  "original_text": "Send SMS/email/push with confirmation.",
+                  "compliance": true
+                }
+              },
+              {
+                "match_score": 0.7313,
+                "process_a": {
+                  "id": "T_MAKER_REVIEW",
+                  "type": "task",
+                  "name": "Maker Review",
+                  "lane": "Back Office",
+                  "original_text": "First-level verification of booking details.",
+                  "compliance": true
+                },
+                "process_b": {
+                  "id": "T_MAKER_REVIEW",
+                  "type": "task",
+                  "name": "Maker Review",
+                  "lane": "Back Office",
+                  "original_text": "Request routed to back-office for manual review.",
+                  "compliance": true
+                }
+              },
+              {
+                "match_score": 0.8049,
+                "process_a": {
+                  "id": "T_RECONCILIATION",
+                  "type": "service_task",
+                  "name": "Reconciliation",
+                  "lane": "Ops Reconciliation",
+                  "original_text": "Automated reconciliation of quantity/amount.",
+                  "compliance": true
+                },
+                "process_b": {
+                  "id": "T_RECON",
+                  "type": "service_task",
+                  "name": "Reconciliation",
+                  "lane": "Reconciliation Team",
+                  "original_text": "Reconcile settlement confirmations.",
+                  "compliance": true
+                }
+              },
+              {
+                "match_score": 0.8064,
+                "process_a": {
+                  "id": "T_SETTLEMENT_EXEC",
+                  "type": "service_task",
+                  "name": "Clearing & Final Posting",
+                  "lane": "Settlement Engine / Custodian",
+                  "original_text": "Execute settlement and receive confirmations.",
+                  "compliance": true
+                },
+                "process_b": {
+                  "id": "T_CLEARING_POSTING",
+                  "type": "service_task",
+                  "name": "Clearing & Final Posting",
+                  "lane": "Clearing House / Core Banking",
+                  "original_text": "Clearing network processes transaction.",
+                  "compliance": true
+                }
+              }
+            ],
+            "flows_a": [
+              {
+                "from": "T_MAKER_REVIEW",
+                "to": "T_CHECKER_APPROVAL"
+              },
+              {
+                "from": "T_CHECKER_APPROVAL",
+                "to": "E_END"
+              },
+              {
+                "from": "T_SETTLEMENT_EXEC",
+                "to": "T_RECONCILIATION"
+              },
+              {
+                "from": "T_RECONCILIATION",
+                "to": "G_SETTLEMENT_STATUS"
+              },
+              {
+                "from": "G_SETTLEMENT_STATUS",
+                "to": "T_CLIENT_NOTIFY"
+              },
+              {
+                "from": "G_SETTLEMENT_STATUS",
+                "to": "T_BOOKING"
+              },
+              {
+                "from": "T_CLIENT_NOTIFY",
+                "to": "T_ARCHIVE_AUDIT"
+              },
+              {
+                "from": "T_ARCHIVE_AUDIT",
+                "to": "E_END"
+              }
+            ],
+            "flows_b": [
+              {
+                "from": "T_MAKER_REVIEW",
+                "to": "T_CHECKER_APPROVAL"
+              },
+              {
+                "from": "T_CHECKER_APPROVAL",
+                "to": "E_END"
+              },
+              {
+                "from": "T_CLEARING_POSTING",
+                "to": "T_RECON"
+              },
+              {
+                "from": "T_RECON",
+                "to": "G_CLEARING_SUCCESS"
+              },
+              {
+                "from": "G_CLEARING_SUCCESS",
+                "to": "T_CLIENT_NOTIFICATION"
+              },
+              {
+                "from": "G_CLEARING_SUCCESS",
+                "to": "T_SETTLEMENT_INSTR"
+              },
+              {
+                "from": "T_CLIENT_NOTIFICATION",
+                "to": "T_AUDIT_ARCHIVE"
+              },
+              {
+                "from": "T_AUDIT_ARCHIVE",
+                "to": "E_END"
+              }
+            ]
+          }
+        ],
+        "process_statistics": {
+          "process_a": {
+            "total_entities": 21,
+            "total_flows": 25,
+            "entity_type_distribution": {
+              "start_event": 1,
+              "user_task": 1,
+              "service_task": 8,
+              "exclusive_gateway": 4,
+              "manual_check": 2,
+              "task": 3,
+              "audit_step": 1,
+              "end_event": 1
+            },
+            "lane_distribution": {
+              "Client / RM": 1,
+              "RM / Intake": 1,
+              "Authentication Engine": 1,
+              "Authentication": 1,
+              "Security Officer": 1,
+              "Ops Intake": 2,
+              "RM": 1,
+              "Compliance": 2,
+              "Compliance Officer": 1,
+              "Ops Specialist": 1,
+              "Settlement Specialist": 1,
+              "Back Office": 1,
+              "Ops Supervisor / Compliance": 1,
+              "Settlement Engine / Custodian": 1,
+              "Ops Reconciliation": 1,
+              "Settlement / Reconciliation": 1,
+              "RM / Notification Engine": 1,
+              "Audit / Compliance": 1,
+              "Client": 1
+            },
+            "compliance_entities": 19,
+            "flow_type_distribution": {
+              "sequence": 14,
+              "conditional": 9,
+              "exception_path": 2
+            },
+            "process_name": "Global Client Asset Transfer (Private Banking)",
+            "process_description": ""
+          },
+          "process_b": {
+            "total_entities": 18,
+            "total_flows": 22,
+            "entity_type_distribution": {
+              "start_event": 1,
+              "user_task": 1,
+              "service_task": 6,
+              "exclusive_gateway": 4,
+              "manual_check": 2,
+              "task": 2,
+              "audit_step": 1,
+              "end_event": 1
+            },
+            "lane_distribution": {
+              "Client": 2,
+              "Digital Banking / Branch": 1,
+              "Authentication Engine / Fraud Engine": 1,
+              "Fraud Monitoring": 1,
+              "Fraud Monitoring Officer": 1,
+              "Core Banking / Compliance": 1,
+              "Compliance": 1,
+              "Customer Service": 1,
+              "Operations": 1,
+              "Back Office": 1,
+              "Compliance Checker": 1,
+              "Settlement Engine": 1,
+              "Clearing House / Core Banking": 1,
+              "Reconciliation Team": 1,
+              "Settlement": 1,
+              "Notification Engine": 1,
+              "Audit / Compliance": 1
+            },
+            "compliance_entities": 16,
+            "flow_type_distribution": {
+              "sequence": 11,
+              "conditional": 9,
+              "exception_path": 2
+            },
+            "process_name": "Retail Banking Asset Transfer",
+            "process_description": ""
+          }
+        }
+      }
+    }
+  

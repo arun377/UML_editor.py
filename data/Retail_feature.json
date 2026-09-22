@@ -1,0 +1,685 @@
+{
+    "process_id": "RB_AT_SOP_001",
+    "process_name": "Retail Banking Asset Transfer",
+    "industry_domain": "Retail Banking",
+    "region": "Global, UK, Singapore, Switzerland",
+    "regulatory_reference": [
+      "PSD2",
+      "FCA",
+      "OFSI",
+      "MAS TRM Guidelines",
+      "MAS AML Notices 626",
+      "FINMA Circular 2016/7",
+      "FINMA AMLA",
+      "SWIFT",
+      "AML/CFT",
+      "CRS",
+      "RBI"
+    ],
+    "source": {
+      "document_name": "Retail Banking Asset Transfer - Fully Expanded SOP with 8 Detailed Steps + Regulatory Overlays",
+      "document_type": "SOP",
+      "language": "English"
+    },
+    "entities": [
+      {
+        "id": "start_001",
+        "type": "start_event",
+        "name": "Client Initiates Asset Transfer",
+        "lane": "Client",
+        "role_type": "Human",
+        "requires_compliance_log": false,
+        "original_text": "Client Initiates Asset Transfer Request",
+        "features": {}
+      },
+      {
+        "id": "task_001",
+        "type": "user_task",
+        "name": "Client Initiates Asset Transfer Request",
+        "lane": "Client/Digital Banking System",
+        "role_type": "Human",
+        "risk_rating": "Low",
+        "requires_compliance_log": true,
+        "original_text": "Sub-Steps: \n- Client accesses channel (Digital Banking, Branch, Call Center). \n- Selects 'Transfer Assets/Cash' function based on asset type and destination. \n- Inputs transfer details such as beneficiary, account number, IBAN/SWIFT, and amount. \n- System performs basic mandatory field check and displays real-time guidance messages. \nPurpose: To formally capture the transfer request and maintain traceability from initiation. \nTriggers & Inputs: Client submits form or request via channel interface or assisted process \nby branch staff. \nPersonas & RACI: Client (Requester), Branch Officer (Facilitator), Digital Banking System \n(Recorder). \nData Elements & Validation Rules: Client ID, Source Account, Destination Account, Asset \nType, Amount, Reference Note. \nVariations / Scenarios: Self-transfer, third-party domestic transfer, international SWIFT \ntransfer, scheduled transfer. \nControls / Risks: Form completeness validation, fraud watchlist check, transfer amount \nlimit advisory. \nOutputs / Evidence: Transaction request ticket ID generated and stored in core banking \nsystem.",
+        "features": {
+          "triggers": "Client submits form or request via channel interface or assisted process by branch staff",
+          "personas": [
+            "Client (Requester)",
+            "Branch Officer (Facilitator)",
+            "Digital Banking System (Recorder)"
+          ],
+          "data_elements": [
+            "Client ID",
+            "Source Account",
+            "Destination Account",
+            "Asset Type",
+            "Amount",
+            "Reference Note"
+          ],
+          "controls": [
+            "Form completeness validation",
+            "fraud watchlist check",
+            "transfer amount limit advisory"
+          ],
+          "outputs": "Transaction request ticket ID generated and stored in core banking system"
+        }
+      },
+      {
+        "id": "task_002",
+        "type": "service_task",
+        "name": "Identity Authentication and Fraud Screening",
+        "lane": "Authentication Engine/Fraud Monitoring Officer",
+        "role_type": "System",
+        "risk_rating": "High",
+        "requires_compliance_log": true,
+        "original_text": "Sub-Steps: \n- System triggers multi-factor authentication (MFA) including OTP, biometric, or secure PIN. \n- Fraud engine analyzes transfer metadata against historical activity and risk profile. \n- For high-risk patterns, transaction is tagged for manual review before execution. \n- In case of branch-assisted process, dual authentication by RM and client signature is \ncaptured. \nPurpose: To prevent unauthorized transfers and detect fraud attempts in real-time. \nTriggers & Inputs: Submission of a request involving monetary movement or flagged risk \npattern. \nPersonas & RACI: Client, Authentication Engine, Fraud Monitoring Officer. \nData Elements & Validation Rules: Device fingerprint, IP address metadata, OTP token, \nfraud score, geolocation. \nVariations / Scenarios: Low-risk instant authentication, high-risk secondary RM approval, \ninternational transaction enhanced authentication. \nControls / Risks: Failed authentication lock, anomaly detection flag escalation, regulatory \nalert trigger. \nOutputs / Evidence: Authentication log and fraud score entry stored with timestamp.",
+        "features": {
+          "triggers": "Submission of a request involving monetary movement or flagged risk pattern",
+          "personas": [
+            "Client",
+            "Authentication Engine",
+            "Fraud Monitoring Officer"
+          ],
+          "data_elements": [
+            "Device fingerprint",
+            "IP address metadata",
+            "OTP token",
+            "fraud score",
+            "geolocation"
+          ],
+          "controls": [
+            "Failed authentication lock",
+            "anomaly detection flag escalation",
+            "regulatory alert trigger"
+          ],
+          "outputs": "Authentication log and fraud score entry stored with timestamp"
+        }
+      },
+      {
+        "id": "gateway_001",
+        "type": "exclusive_gateway",
+        "name": "High-Risk Pattern Detected?",
+        "lane": "Fraud Monitoring Officer",
+        "role_type": "System",
+        "risk_rating": "Critical",
+        "requires_compliance_log": true,
+        "original_text": "For high-risk patterns, transaction is tagged for manual review before execution.",
+        "features": {}
+      },
+      {
+        "id": "task_002a",
+        "type": "user_task",
+        "name": "Manual Fraud Review",
+        "lane": "Fraud Monitoring Officer",
+        "role_type": "Human",
+        "risk_rating": "Critical",
+        "requires_compliance_log": true,
+        "original_text": "For high-risk patterns, transaction is tagged for manual review before execution.",
+        "features": {}
+      },
+      {
+        "id": "task_003",
+        "type": "service_task",
+        "name": "Transfer Request Validation & Compliance Screening",
+        "lane": "Core Banking Validation Engine/Compliance Officer",
+        "role_type": "System",
+        "risk_rating": "High",
+        "requires_compliance_log": true,
+        "original_text": "Sub-Steps: \n- System checks account balance or available securities against transfer amount. \n- Regulatory engine checks AML/CFT sanction lists for beneficiary details. \n- If beneficiary is international, tax and CRS rules are triggered for additional declarations. \n- For in-branch processing, RM verifies physical or digital signature and records it. \nPurpose: To ensure compliance with regulatory and operational validation standards. \nTriggers & Inputs: Successful authentication with system forwarding to compliance \nscreening layer. \nPersonas & RACI: Core Banking Validation Engine, Compliance Officer, RM (for manual \noverride cases). \nData Elements & Validation Rules: Sanction list match status, balance check status, KYC \nvalidity, CRS declaration status. \nVariations / Scenarios: Domestic small-amount transfer with auto-approval, high-risk \nbeneficiary triggering compliance review. \nControls / Risks: Mandatory compliance engine approval, AML watchlist cross-checking, \nexception case logging. \nOutputs / Evidence: Validation decision status recorded with rationale and approval logs.",
+        "features": {
+          "triggers": "Successful authentication with system forwarding to compliance screening layer",
+          "personas": [
+            "Core Banking Validation Engine",
+            "Compliance Officer",
+            "RM (for manual override cases)"
+          ],
+          "data_elements": [
+            "Sanction list match status",
+            "balance check status",
+            "KYC validity",
+            "CRS declaration status"
+          ],
+          "controls": [
+            "Mandatory compliance engine approval",
+            "AML watchlist cross-checking",
+            "exception case logging"
+          ],
+          "outputs": "Validation decision status recorded with rationale and approval logs"
+        },
+        "regulatory_tag": "AML/CFT, CRS"
+      },
+      {
+        "id": "gateway_002",
+        "type": "exclusive_gateway",
+        "name": "Requires Maker-Checker Approval?",
+        "lane": "System",
+        "role_type": "System",
+        "risk_rating": "Medium",
+        "requires_compliance_log": true,
+        "original_text": "System identifies eligibility for maker-checker based on predefined threshold. Triggers & Inputs: Transfer amount exceeds preset threshold or flagged as high-risk.",
+        "features": {}
+      },
+      {
+        "id": "task_004",
+        "type": "user_task",
+        "name": "Maker-Checker Approval Workflow",
+        "lane": "Back-office Maker/Compliance Checker/Operations Supervisor",
+        "role_type": "Human",
+        "risk_rating": "Critical",
+        "requires_compliance_log": true,
+        "original_text": "Sub-Steps: \n- System identifies eligibility for maker-checker based on predefined threshold. \n- Request is routed to back-office queue for manual review. \n- Checker reviews supporting documents or digital confirmations. \n- Checker approves or rejects with comments stored as audit trail. \nPurpose: Govern high-value transfers with dual control to minimize financial risk. \nTriggers & Inputs: Transfer amount exceeds preset threshold or flagged as high-risk. \nPersonas & RACI: Back-office Maker, Compliance Checker, Operations Supervisor. \nData Elements & Validation Rules: Threshold flag status, escalation comments, approval \ntimestamps. \nVariations / Scenarios: Auto bypass for pre-approved clients, mandatory escalation for \npolitically exposed persons. \nControls / Risks: RBI/FCA/MAS mandated dual approval procedures, system-enforced \nsegregation of duties. \nOutputs / Evidence: Checker approval status and digital signature recorded in system logs.",
+        "features": {
+          "triggers": "Transfer amount exceeds preset threshold or flagged as high-risk",
+          "personas": [
+            "Back-office Maker",
+            "Compliance Checker",
+            "Operations Supervisor"
+          ],
+          "data_elements": [
+            "Threshold flag status",
+            "escalation comments",
+            "approval timestamps"
+          ],
+          "controls": [
+            "RBI/FCA/MAS mandated dual approval procedures",
+            "system-enforced segregation of duties"
+          ],
+          "outputs": "Checker approval status and digital signature recorded in system logs"
+        },
+        "regulatory_tag": "RBI/FCA/MAS"
+      },
+      {
+        "id": "task_005",
+        "type": "service_task",
+        "name": "Settlement Instruction Generation",
+        "lane": "Settlement Engine/Core Banking System/Clearing House Integration Module",
+        "role_type": "System",
+        "risk_rating": "Medium",
+        "requires_compliance_log": true,
+        "original_text": "Sub-Steps: \n- Core system generates debit and credit transaction ledger entries. \n- SWIFT/RTGS/NEFT or Instant Payment File is prepared for clearing network. \n- International transfers generate appropriate SWIFT MT103 messages. \n- System marks settlement ready state with timestamp. \nPurpose: To prepare financial instructions required to trigger movement of funds/assets. \nTriggers & Inputs: Compliance-approved transfer pending settlement action. \nPersonas & RACI: Settlement Engine, Core Banking System, Clearing House Integration \nModule. \nData Elements & Validation Rules: SWIFT MT fields, local payment codes, settlement date, \nFX conversion flag (if applicable). \nVariations / Scenarios: Real-time transfer vs batch transfer, domestic vs cross-border \nmessage formatting. \nControls / Risks: Message format validation, system reconciliation with general ledger, \nSWIFT compliance rules. \nOutputs / Evidence: Settlement instruction file/message transmitted to clearing network \nwith tracking reference.",
+        "features": {
+          "triggers": "Compliance-approved transfer pending settlement action",
+          "personas": [
+            "Settlement Engine",
+            "Core Banking System",
+            "Clearing House Integration Module"
+          ],
+          "data_elements": [
+            "SWIFT MT fields",
+            "local payment codes",
+            "settlement date",
+            "FX conversion flag (if applicable)"
+          ],
+          "controls": [
+            "Message format validation",
+            "system reconciliation with general ledger",
+            "SWIFT compliance rules"
+          ],
+          "outputs": "Settlement instruction file/message transmitted to clearing network with tracking reference"
+        },
+        "regulatory_tag": "SWIFT"
+      },
+      {
+        "id": "task_006",
+        "type": "service_task",
+        "name": "Clearing and Final Posting",
+        "lane": "Clearing House/Core Banking System/Settlement Officer",
+        "role_type": "System",
+        "risk_rating": "High",
+        "requires_compliance_log": true,
+        "original_text": "Sub-Steps: \n- External clearing network (RTGS/NEFT/SWIFT) acknowledges receipt. \n- Core banking updates ledger entries from 'Pending' to 'Settled' status. \n- Any failure receives a return code and flags the transaction for retry or investigation. \n- Beneficiary account is credited and client ledger updated with final balance. \nPurpose: To ensure settlement completion and update of ledgers in a synchronized fashion. \nTriggers & Inputs: Successful transmission of settlement instruction to external network. \nPersonas & RACI: Clearing House, Settlement Officer, Core Banking System. \nData Elements & Validation Rules: Settlement reference, success/failure code, final \ntransaction timestamp. \nVariations / Scenarios: Delayed settlement due to network downtime, regulatory hold on \noutward remittance. \nControls / Risks: Clearing acknowledgement validation, rollback control, exception handling \ntriggers. \nOutputs / Evidence: Final settled status recorded in core banking and confirmation signal \ngenerated.",
+        "features": {
+          "triggers": "Successful transmission of settlement instruction to external network",
+          "personas": [
+            "Clearing House",
+            "Settlement Officer",
+            "Core Banking System"
+          ],
+          "data_elements": [
+            "Settlement reference",
+            "success/failure code",
+            "final transaction timestamp"
+          ],
+          "controls": [
+            "Clearing acknowledgement validation",
+            "rollback control",
+            "exception handling triggers"
+          ],
+          "outputs": "Final settled status recorded in core banking and confirmation signal generated"
+        }
+      },
+      {
+        "id": "gateway_003",
+        "type": "exclusive_gateway",
+        "name": "Clearing Successful?",
+        "lane": "Core Banking System",
+        "role_type": "System",
+        "risk_rating": "High",
+        "requires_compliance_log": true,
+        "original_text": "Any failure receives a return code and flags the transaction for retry or investigation.",
+        "features": {}
+      },
+      {
+        "id": "task_006a",
+        "type": "user_task",
+        "name": "Handle Clearing Failure/Investigation",
+        "lane": "Settlement Officer",
+        "role_type": "Human",
+        "risk_rating": "High",
+        "requires_compliance_log": true,
+        "original_text": "Any failure receives a return code and flags the transaction for retry or investigation.",
+        "features": {}
+      },
+      {
+        "id": "task_007",
+        "type": "service_task",
+        "name": "Client Notification and Statement Update",
+        "lane": "Notification Engine/Client/Branch Officer",
+        "role_type": "System",
+        "risk_rating": "Low",
+        "requires_compliance_log": true,
+        "original_text": "Sub-Steps: \n- System triggers SMS/email/mobile push notification with confirmation ID. \n- Online banking statement reflects the debit and credit posting. \n- For branch-assisted transactions, physical slip or printed confirmation is generated. \n- Notification delivery status logged and retried if bounced. \nPurpose: To inform client and ensure transparency with immediate confirmation. \nTriggers & Inputs: Successful posting in core banking ledger. \nPersonas & RACI: Notification Engine, Client, Branch Officer (if physical confirmation). \nData Elements & Validation Rules: Notification channel metadata, delivery status, \nacknowledgement token. \nVariations / Scenarios: E-statement only, SMS only, SMS+Push+Email multi-channel \nconfirmation. \nControls / Risks: Digital delivery retry logic, SMS gateway monitoring, regulatory disclosure \ntext inclusion. \nOutputs / Evidence: Client confirmation archived and notification log saved for audit.",
+        "features": {
+          "triggers": "Successful posting in core banking ledger",
+          "personas": [
+            "Notification Engine",
+            "Client",
+            "Branch Officer (if physical confirmation)"
+          ],
+          "data_elements": [
+            "Notification channel metadata",
+            "delivery status",
+            "acknowledgement token"
+          ],
+          "controls": [
+            "Digital delivery retry logic",
+            "SMS gateway monitoring",
+            "regulatory disclosure text inclusion"
+          ],
+          "outputs": "Client confirmation archived and notification log saved for audit"
+        }
+      },
+      {
+        "id": "task_008",
+        "type": "audit_step",
+        "name": "Audit Trail Capture & Archival for Regulatory Review",
+        "lane": "Audit Office/Compliance Review Officer/System Archival Bot",
+        "role_type": "AuditCheckpoint",
+        "risk_rating": "Low",
+        "requires_compliance_log": true,
+        "original_text": "Sub-Steps: \n- System consolidates logs from initiation, authentication, approvals, and settlement layers. \n- Audit archive stored in immutable storage (WORM policy for 7–10 years as per \nregulation). \n- Compliance reports generated for regulator submission if monthly/quarterly filing is \nrequired. \n- In case of high-value transfer, case entry created in AML case management system. \nPurpose: To maintain regulatory-grade traceability and enable investigation when required. \nTriggers & Inputs: Completion of transaction or regulator inquiry trigger. \nPersonas & RACI: Audit Office, Compliance Review Officer, System Archival Bot. \nData Elements & Validation Rules: Audit log hash, sanction screen outputs, approval \nworkflow trace, KYC reference. \nVariations / Scenarios: Enhanced archive tagging for PEP clients, automatic extraction for \nSTR filing under AML law. \nControls / Risks: Immutable log storage policy, encryption of sensitive fields, compliance \naudit certification. \nOutputs / Evidence: Immutable archive reference and compliance tag stored with regulator \naudit readiness flag.",
+        "features": {
+          "triggers": "Completion of transaction or regulator inquiry trigger",
+          "personas": [
+            "Audit Office",
+            "Compliance Review Officer",
+            "System Archival Bot"
+          ],
+          "data_elements": [
+            "Audit log hash",
+            "sanction screen outputs",
+            "approval workflow trace",
+            "KYC reference"
+          ],
+          "controls": [
+            "Immutable log storage policy",
+            "encryption of sensitive fields",
+            "compliance audit certification"
+          ],
+          "outputs": "Immutable archive reference and compliance tag stored with regulator audit readiness flag",
+          "archive_policy": "WORM policy for 7–10 years as per regulation"
+        },
+        "regulatory_tag": "AML"
+      },
+      {
+        "id": "end_001",
+        "type": "end_event",
+        "name": "Process Complete",
+        "lane": "System",
+        "role_type": "System",
+        "requires_compliance_log": false,
+        "original_text": "Process Complete",
+        "features": {}
+      },
+      {
+        "id": "risk_control_uk_001",
+        "type": "risk_control",
+        "name": "FCA SCA Compliance Check",
+        "lane": "Compliance",
+        "role_type": "RegulatoryControl",
+        "risk_rating": "High",
+        "requires_compliance_log": true,
+        "original_text": "PSD2 and FCA Strong Customer Authentication (SCA) mandates apply for electronic transfers.",
+        "region_variance": "UK",
+        "regulatory_tag": "FCA, PSD2, SCA",
+        "features": {}
+      },
+      {
+        "id": "risk_control_uk_002",
+        "type": "risk_control",
+        "name": "FCA Breach Reporting",
+        "lane": "Compliance",
+        "role_type": "RegulatoryControl",
+        "risk_rating": "Critical",
+        "requires_compliance_log": true,
+        "original_text": "FCA requires breach reporting within 48 hours for failed transfer attempts due to fraud.",
+        "region_variance": "UK",
+        "regulatory_tag": "FCA",
+        "features": {}
+      },
+      {
+        "id": "risk_control_uk_003",
+        "type": "risk_control",
+        "name": "OFSI Sanctions Screening",
+        "lane": "Compliance",
+        "role_type": "RegulatoryControl",
+        "risk_rating": "Critical",
+        "requires_compliance_log": true,
+        "original_text": "Sanctions screening must follow OFSI (Office of Financial Sanctions Implementation) list.",
+        "region_variance": "UK",
+        "regulatory_tag": "FCA, OFSI",
+        "features": {}
+      },
+      {
+        "id": "risk_control_sg_001",
+        "type": "risk_control",
+        "name": "MAS TRM Anomaly Detection",
+        "lane": "Compliance",
+        "role_type": "RegulatoryControl",
+        "risk_rating": "High",
+        "requires_compliance_log": true,
+        "original_text": "MAS TRM Guidelines require transaction monitoring with anomaly detection alerts logged.",
+        "region_variance": "Singapore",
+        "regulatory_tag": "MAS TRM",
+        "features": {}
+      },
+      {
+        "id": "risk_control_sg_002",
+        "type": "risk_control",
+        "name": "MAS SWIFT Purpose Code Check",
+        "lane": "Compliance",
+        "role_type": "RegulatoryControl",
+        "risk_rating": "Medium",
+        "requires_compliance_log": true,
+        "original_text": "Cross-border transfers must include MAS-prescribed purpose codes for SWIFT messages.",
+        "region_variance": "Singapore",
+        "regulatory_tag": "MAS, SWIFT",
+        "features": {}
+      },
+      {
+        "id": "risk_control_sg_003",
+        "type": "risk_control",
+        "name": "MAS AML 626 Due Diligence",
+        "lane": "Compliance",
+        "role_type": "RegulatoryControl",
+        "risk_rating": "Critical",
+        "requires_compliance_log": true,
+        "original_text": "MAS AML Notices 626 mandate additional due diligence for non-resident outgoing transfers.",
+        "region_variance": "Singapore",
+        "regulatory_tag": "MAS AML Notices 626",
+        "features": {}
+      },
+      {
+        "id": "risk_control_ch_001",
+        "type": "risk_control",
+        "name": "FINMA KYC Refresh Check",
+        "lane": "Compliance",
+        "role_type": "RegulatoryControl",
+        "risk_rating": "High",
+        "requires_compliance_log": true,
+        "original_text": "FINMA Circular 2016/7 requires KYC refresh check for all high-value outgoing transfers.",
+        "region_variance": "Switzerland",
+        "regulatory_tag": "FINMA Circular 2016/7",
+        "features": {}
+      },
+      {
+        "id": "risk_control_ch_002",
+        "type": "risk_control",
+        "name": "FINMA Fee Transparency Disclosure",
+        "lane": "Compliance",
+        "role_type": "RegulatoryControl",
+        "risk_rating": "Medium",
+        "requires_compliance_log": true,
+        "original_text": "Client fee breakdown must be visible prior to confirmation as per FINMA transparency rules.",
+        "region_variance": "Switzerland",
+        "regulatory_tag": "FINMA",
+        "features": {}
+      },
+      {
+        "id": "risk_control_ch_003",
+        "type": "risk_control",
+        "name": "FINMA AMLA Economic Beneficiary Declaration",
+        "lane": "Compliance",
+        "role_type": "RegulatoryControl",
+        "risk_rating": "Critical",
+        "requires_compliance_log": true,
+        "original_text": "International transfers require declaration of economic beneficiary under FINMA AMLA.",
+        "region_variance": "Switzerland",
+        "regulatory_tag": "FINMA AMLA",
+        "features": {}
+      }
+    ],
+    "flows": [
+      {
+        "from": "start_001",
+        "to": "task_001",
+        "flow_type": "sequence"
+      },
+      {
+        "from": "task_001",
+        "to": "task_002",
+        "flow_type": "sequence"
+      },
+      {
+        "from": "task_002",
+        "to": "gateway_001",
+        "flow_type": "sequence"
+      },
+      {
+        "from": "gateway_001",
+        "to": "task_002a",
+        "flow_type": "conditional",
+        "condition_label": "High-Risk Pattern Detected"
+      },
+      {
+        "from": "task_002a",
+        "to": "task_003",
+        "flow_type": "sequence"
+      },
+      {
+        "from": "gateway_001",
+        "to": "task_003",
+        "flow_type": "conditional",
+        "condition_label": "No High-Risk Pattern"
+      },
+      {
+        "from": "task_003",
+        "to": "gateway_002",
+        "flow_type": "sequence"
+      },
+      {
+        "from": "gateway_002",
+        "to": "task_004",
+        "flow_type": "conditional",
+        "condition_label": "Requires Maker-Checker"
+      },
+      {
+        "from": "task_004",
+        "to": "task_005",
+        "flow_type": "sequence"
+      },
+      {
+        "from": "gateway_002",
+        "to": "task_005",
+        "flow_type": "conditional",
+        "condition_label": "Does Not Require Maker-Checker"
+      },
+      {
+        "from": "task_005",
+        "to": "task_006",
+        "flow_type": "sequence"
+      },
+      {
+        "from": "task_006",
+        "to": "gateway_003",
+        "flow_type": "sequence"
+      },
+      {
+        "from": "gateway_003",
+        "to": "task_006a",
+        "flow_type": "exception_path",
+        "condition_label": "Clearing Failed"
+      },
+      {
+        "from": "task_006a",
+        "to": "task_008",
+        "flow_type": "sequence"
+      },
+      {
+        "from": "gateway_003",
+        "to": "task_007",
+        "flow_type": "conditional",
+        "condition_label": "Clearing Successful"
+      },
+      {
+        "from": "task_007",
+        "to": "task_008",
+        "flow_type": "sequence"
+      },
+      {
+        "from": "task_008",
+        "to": "end_001",
+        "flow_type": "sequence"
+      },
+      {
+        "from": "task_002",
+        "to": "risk_control_uk_001",
+        "flow_type": "compliance_check_flow",
+        "condition_label": "SCA Mandates Check",
+        "regulatory_exception_flag": true
+      },
+      {
+        "from": "risk_control_uk_001",
+        "to": "gateway_001",
+        "flow_type": "sequence",
+        "condition_label": "SCA Check Complete",
+        "regulatory_exception_flag": true
+      },
+      {
+        "from": "task_006a",
+        "to": "risk_control_uk_002",
+        "flow_type": "compliance_check_flow",
+        "condition_label": "FCA Breach Reporting Check",
+        "regulatory_exception_flag": true
+      },
+      {
+        "from": "risk_control_uk_002",
+        "to": "task_008",
+        "flow_type": "sequence",
+        "condition_label": "Breach Reported",
+        "regulatory_exception_flag": true
+      },
+      {
+        "from": "task_003",
+        "to": "risk_control_uk_003",
+        "flow_type": "compliance_check_flow",
+        "condition_label": "OFSI Sanctions Check",
+        "regulatory_exception_flag": true
+      },
+      {
+        "from": "risk_control_uk_003",
+        "to": "gateway_002",
+        "flow_type": "sequence",
+        "condition_label": "Sanctions Check Complete",
+        "regulatory_exception_flag": true
+      },
+      {
+        "from": "task_002",
+        "to": "risk_control_sg_001",
+        "flow_type": "compliance_check_flow",
+        "condition_label": "MAS TRM Check",
+        "regulatory_exception_flag": true
+      },
+      {
+        "from": "risk_control_sg_001",
+        "to": "gateway_001",
+        "flow_type": "sequence",
+        "condition_label": "MAS TRM Check Complete",
+        "regulatory_exception_flag": true
+      },
+      {
+        "from": "task_005",
+        "to": "risk_control_sg_002",
+        "flow_type": "compliance_check_flow",
+        "condition_label": "MAS SWIFT Purpose Code Check",
+        "regulatory_exception_flag": true
+      },
+      {
+        "from": "risk_control_sg_002",
+        "to": "task_006",
+        "flow_type": "sequence",
+        "condition_label": "MAS SWIFT Check Complete",
+        "regulatory_exception_flag": true
+      },
+      {
+        "from": "task_003",
+        "to": "risk_control_sg_003",
+        "flow_type": "compliance_check_flow",
+        "condition_label": "MAS AML 626 Due Diligence Check",
+        "regulatory_exception_flag": true
+      },
+      {
+        "from": "risk_control_sg_003",
+        "to": "gateway_002",
+        "flow_type": "sequence",
+        "condition_label": "MAS AML Check Complete",
+        "regulatory_exception_flag": true
+      },
+      {
+        "from": "task_003",
+        "to": "risk_control_ch_001",
+        "flow_type": "compliance_check_flow",
+        "condition_label": "FINMA KYC Refresh Check",
+        "regulatory_exception_flag": true
+      },
+      {
+        "from": "risk_control_ch_001",
+        "to": "gateway_002",
+        "flow_type": "sequence",
+        "condition_label": "FINMA KYC Check Complete",
+        "regulatory_exception_flag": true
+      },
+      {
+        "from": "task_006",
+        "to": "risk_control_ch_002",
+        "flow_type": "compliance_check_flow",
+        "condition_label": "FINMA Fee Transparency Disclosure",
+        "regulatory_exception_flag": true
+      },
+      {
+        "from": "risk_control_ch_002",
+        "to": "gateway_003",
+        "flow_type": "sequence",
+        "condition_label": "Fee Disclosure Complete",
+        "regulatory_exception_flag": true
+      },
+      {
+        "from": "task_003",
+        "to": "risk_control_ch_003",
+        "flow_type": "compliance_check_flow",
+        "condition_label": "FINMA AMLA Economic Beneficiary Declaration",
+        "regulatory_exception_flag": true
+      },
+      {
+        "from": "risk_control_ch_003",
+        "to": "gateway_002",
+        "flow_type": "sequence",
+        "condition_label": "Beneficiary Declaration Complete",
+        "regulatory_exception_flag": true
+      }
+    ],
+    "other": [
+      "This SOP outlines the end-to-end process for Retail Banking Asset Transfer, encompassing 8 detailed steps and various regulatory overlays for specific regions.",
+      "The overall purpose is to enable clients to transfer assets while ensuring security, regulatory compliance, and auditability throughout the transaction lifecycle."
+    ]
+  }

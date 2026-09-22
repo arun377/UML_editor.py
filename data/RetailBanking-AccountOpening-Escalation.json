@@ -1,0 +1,93 @@
+{
+    "process_id": "RB-AO-002",
+    "process_name": "Retail Account Opening - Escalation",
+    "industry_domain": "Retail Banking",
+    "region": "APAC",
+    "regulatory_reference": [
+        "KYC Rule Code",
+        "AML Directive"
+    ],
+    "source": {
+        "document_name": "RetailAccountOpening_SOP_v2",
+        "document_type": "SOP",
+        "language": "English",
+        "version": "1.1"
+    },
+    "entities": [
+        {
+            "id": "start",
+            "type": "start_event",
+            "name": "Start",
+            "lane": "Operations",
+            "role_type": "Human"
+        },
+        {
+            "id": "task1",
+            "type": "user_task",
+            "name": "Collect Customer Info",
+            "lane": "Operations",
+            "role_type": "Human",
+            "sequence": 1
+        },
+        {
+            "id": "task2",
+            "type": "manual_check",
+            "name": "Verify Documents",
+            "lane": "KYC Team",
+            "role_type": "RegulatoryControl",
+            "sequence": 2
+        },
+        {
+            "id": "gateway1",
+            "type": "exclusive_gateway",
+            "name": "KYC Decision",
+            "lane": "KYC Team",
+            "role_type": "RegulatoryControl",
+            "sequence": 3
+        },
+        {
+            "id": "task3",
+            "type": "service_task",
+            "name": "Create Account",
+            "lane": "System",
+            "role_type": "System",
+            "sequence": 4
+        },
+        {
+            "id": "end",
+            "type": "end_event",
+            "name": "End",
+            "lane": "System",
+            "role_type": "System"
+        }
+    ],
+    "flows": [
+        {
+            "from": "start",
+            "to": "task1",
+            "flow_type": "sequence"
+        },
+        {
+            "from": "task1",
+            "to": "task2",
+            "flow_type": "sequence"
+        },
+        {
+            "from": "task2",
+            "to": "gateway1",
+            "flow_type": "sequence"
+        },
+        {
+            "from": "gateway1",
+            "to": "task3",
+            "flow_type": "escalation",
+            "condition_label": "High Risk",
+            "regulatory_exception_flag": true
+        },
+        {
+            "from": "task3",
+            "to": "end",
+            "flow_type": "sequence"
+        }
+    ]
+}
